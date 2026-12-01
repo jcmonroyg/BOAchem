@@ -19,7 +19,17 @@
   <link rel="stylesheet" href="style.css">
   <style>
     /* ===== CAMBIA AQUÍ: número de columnas de productos en celulares (1, 2 o 3) ===== */
-    :root { --columnas-movil: 3; }
+    :root { --columnas-movil: 2; }
+
+    /* ===== CAMBIA AQUÍ: tamaño de letra de la tienda en celulares =====
+       16px es el normal del navegador. Más pequeño = letra más pequeña (recomendado entre 13px y 15px). */
+    @media (max-width: 650px) {
+      html { font-size: 14px; }
+      h1 { font-size: 1.6rem; }
+      .cc-producto h3 { font-size: 0.95rem; }
+      /* Los campos del formulario se dejan en 16px para que el iPhone no haga zoom al escribir. */
+      .cc-campo input, .cc-campo select, .cc-campo textarea { font-size: 16px; }
+    }
 
     /* Estilos mínimos solo para esta página de ejemplo; en tu sitio usa los tuyos. */
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--cc-fondo); color: var(--cc-texto); }
