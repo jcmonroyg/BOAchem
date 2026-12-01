@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calidad y pureza: GC-MS y otras pruebas | Aprende con BOAchem</title>
+<meta name="description" content="Cómo se verifica la calidad y pureza de un aceite esencial: cromatografía de gases y espectrometría de masas (GC-MS), examen organoléptico, índice de refracción y gravedad específica.">
+<link rel="canonical" href="https://boachem.com/aprende_calidad.html">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="BOAchem">
+<meta property="og:title" content="Calidad y pureza: GC-MS y otras pruebas | Aprende con BOAchem">
+<meta property="og:description" content="Cómo se verifica la calidad y pureza de un aceite esencial: cromatografía de gases y espectrometría de masas (GC-MS), examen organoléptico, índice de refracción y gravedad específica.">
+<meta property="og:url" content="https://boachem.com/aprende_calidad.html">
+<meta property="og:image" content="https://boachem.com/LOGO.jpg">
+<link rel="stylesheet" href="style.css">
+<meta name="author" content="BOAchem">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html, body { margin:0; padding:0; }
+.aprende { overflow-wrap:anywhere; font-family:Arial, Helvetica, sans-serif; color:#363636; max-width:1100px; margin:0 auto; padding:10px 24px 40px; box-sizing:border-box; line-height:1.6; }
+.aprende a { color:#1F6B4F; }
+
+/* Intro común */
+.ap-intro { margin:20px 0 18px; }
+.ap-rainbow { height:6px; border-radius:3px; background:linear-gradient(90deg,#FF6600,#E8711E,#C9A100,#5A8F29,#2A8A80,#1F6B4F,#8F5FBF); margin-bottom:22px; }
+.ap-brand { color:#FF6600; font-size:34px; line-height:1.15; margin:0 0 10px; }
+.ap-intro p { font-size:17px; color:#4a4a4a; margin:0; max-width:860px; }
+
+/* Enlaces a las guías (mismo esquema que COA / Usos en products.html) */
+.ap-links { margin:18px 0 28px; padding:16px 0 6px; border-top:1px solid #eee; border-bottom:1px solid #eee; }
+.pdf_container { display:inline-block; margin:0 8px 12px 0; }
+.pdf_container a { display:inline-flex; align-items:center; gap:8px; padding:8px 16px 8px 12px; border:1px solid #d5dbe0; border-radius:999px;
+  background:#fff; color:#2b2b2b; text-decoration:none; font-family:Arial, sans-serif; box-shadow:0 1px 2px rgba(0,0,0,0.06);
+  transition:background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s; }
+.pdf_container a[href]:hover { background:#eef8f3; border-color:#016946; box-shadow:0 4px 10px rgba(1,105,70,0.15); transform:translateY(-1px); }
+.pdf_container a.actual { background:#FFF1E6; border-color:#FF6600; box-shadow:0 2px 8px rgba(255,102,0,.18); }
+.pdf_container a.actual .pdf { color:#FF6600; }
+.img_pdf { width:20px !important; height:20px; margin:0 !important; padding:0 !important; flex-shrink:0; }
+.pdf { margin:0; padding:0 !important; font-size:14px; font-weight:600; }
+
+/* Artículo */
+.ap-bar { width:60px; height:6px; border-radius:3px; background:#FF6600; margin:10px 0 14px; }
+.ap-title { color:#FF6600; font-size:36px; line-height:1.15; margin:0 0 18px; }
+.ap-art h2 { color:#FF6600; font-size:26px; line-height:1.25; margin:38px 0 12px; }
+.ap-art h2::before { content:""; display:block; width:44px; height:5px; border-radius:3px; background:#FF6600; margin-bottom:10px; }
+.ap-art h3 { color:#1F6B4F; font-size:19px; margin:0 0 6px; }
+.ap-art p { margin:0 0 14px; font-size:16px; }
+.ap-art ul, .ap-art ol { margin:0 0 14px; padding-left:22px; }
+.ap-art li { margin-bottom:4px; }
+.ap-art blockquote { margin:18px 0; padding:14px 18px; background:#F6F3FB; border-left:5px solid #8F5FBF; border-radius:0 12px 12px 0; color:#4a4a4a; }
+.ap-art blockquote p:last-child { margin-bottom:0; }
+
+/* Tarjetas de color para cada subtema */
+.ap-card { background:var(--t); border-left:6px solid var(--c); border-radius:14px; padding:16px 20px 4px; margin:14px 0; }
+.ap-card h3 { color:var(--c); filter:brightness(.8); }
+
+/* Cajas de datos (estilo «Punto de equilibrio») */
+.ap-boxes { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin:22px 0 26px; }
+.ap-box { display:flex; gap:14px; align-items:flex-start; background:var(--t); border-radius:22px; padding:20px 22px; color:#363636; }
+.ap-box-ico { width:46px; height:46px; flex-shrink:0; color:var(--c); }
+.ap-box-lbl { color:var(--c); font-weight:700; font-size:16px; margin-bottom:4px; filter:brightness(.85); }
+.ap-box-big { color:var(--c); font-weight:700; font-size:40px; line-height:1.05; filter:brightness(.85); }
+.ap-box-big span { font-size:16px; color:#363636; filter:none; }
+.ap-box-note, .ap-box-text { font-size:14.5px !important; color:#5f5f5f; margin:8px 0 0 !important; line-height:1.45; }
+.ap-box-text { color:#3f3f3f; margin-top:2px !important; }
+.ap-box-list { margin:4px 0 0 !important; padding-left:18px !important; font-size:15px; }
+.ap-box-list li { margin-bottom:2px; }
+
+/* Ilustraciones */
+.ap-fig { margin:26px auto; max-width:700px; text-align:center; }
+.ap-fig img { width:100%; height:auto; border-radius:18px; box-shadow:0 6px 22px rgba(0,0,0,.08); }
+.ap-fig figcaption { font-size:14px; color:#6B6B6B; margin-top:8px; }
+
+/* Emociones */
+.ap-hint { font-size:14px !important; color:#6B6B6B; }
+.ap-emo-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; margin:16px 0 10px; }
+.ap-emo { background:var(--t); border-radius:18px; padding:16px 18px; border-top:6px solid var(--c); }
+.ap-emo h3 { color:var(--c); filter:brightness(.8); margin:0 0 10px; font-size:18px; }
+.ap-chips { display:flex; flex-wrap:wrap; gap:6px; }
+.ap-chip { display:inline-block; padding:4px 11px; border-radius:999px; background:#fff; border:1px solid #d9d9d9; font-size:13.5px; color:#363636 !important; text-decoration:none; }
+a.ap-chip:hover { border-color:var(--c); }
+.ap-chip.boa { border:2px solid #FF6600; font-weight:700; }
+.ap-chip.demo { font-size:12px; padding:1px 8px; }
+
+@media (max-width:768px) {
+  .aprende { padding:10px 14px 30px; }
+  .ap-brand { font-size:26px; }
+  .ap-title { font-size:28px; }
+  .ap-art h2 { font-size:22px; }
+  .pdf_container { margin:0 6px 8px 0; }
+  .pdf_container a { padding:7px 12px 7px 10px; }
+  .ap-box-big { font-size:34px; }
+}
+
+</style>
+</head>
+<body>
+
+<div id="nav-menu"></div>
+
+<div style="height:60px;"></div>
+
+<main class="aprende">
+
+  <header class="ap-intro">
+    <div class="ap-rainbow"></div>
+    <h2 class="ap-brand">Aprende con BOAchem lo esencial</h2>
+    <p>En BOAchem reunimos esta información para ti: guías claras y prácticas para que disfrutes de los aceites esenciales con seguridad y aproveches todo lo que la naturaleza tiene para ofrecer. Nos hace muy felices que quieras aprender con nosotros. ¡Bienvenido a esta aventura aromática!</p>
+  </header>
+
+  <nav class="ap-links" aria-label="Guías de Aprende con BOAchem">
+<div class='pdf_container'><a href='aprende_beneficios.html' style='--c:#E8711E'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#E8711E'/></svg><p class='pdf'>Beneficios</p></a></div>
+<div class='pdf_container'><a href='aprende_usos.html' style='--c:#2A8A80'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#2A8A80'/></svg><p class='pdf'>Usos generales</p></a></div>
+<div class='pdf_container'><a href='aprende_seguridad.html' style='--c:#8F5FBF'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#8F5FBF'/></svg><p class='pdf'>Seguridad</p></a></div>
+<div class='pdf_container'><a href='aprende_diluir.html' style='--c:#5A8F29'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#5A8F29'/></svg><p class='pdf'>Cómo diluir</p></a></div>
+<div class='pdf_container'><a href='aprende_difusores.html' style='--c:#1F6B4F'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#1F6B4F'/></svg><p class='pdf'>Difusores</p></a></div>
+<div class='pdf_container'><a href='aprende_vida_util.html' style='--c:#A88500'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#A88500'/></svg><p class='pdf'>Vida útil</p></a></div>
+<div class='pdf_container'><a href='aprende_bienestar_emocional.html' style='--c:#E8711E'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#E8711E'/></svg><p class='pdf'>Bienestar emocional</p></a></div>
+<div class='pdf_container'><a href='aprende_dolor_de_cabeza.html' style='--c:#2A8A80'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#2A8A80'/></svg><p class='pdf'>Dolor de cabeza</p></a></div>
+<div class='pdf_container'><a href='aprende_nombres_botanicos.html' style='--c:#8F5FBF'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#8F5FBF'/></svg><p class='pdf'>Nombres botánicos</p></a></div>
+<div class='pdf_container'><a href='aprende_adulteracion.html' style='--c:#5A8F29'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#5A8F29'/></svg><p class='pdf'>Adulteración</p></a></div>
+<div class='pdf_container'><a href='aprende_calidad.html' class='actual' aria-current='page' style='--c:#1F6B4F'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#1F6B4F'/></svg><p class='pdf'>Calidad y GC-MS</p></a></div>
+  </nav>
+
+  <article class="ap-art">
+    <div class="ap-bar"></div>
+    <h1 class="ap-title">Calidad y pureza: GC-MS y otras pruebas</h1>
+<p>Existen varias pruebas cuantificables que permiten a los científicos, productores, proveedores y usuarios finales poder probar sus aceites para determinar la calidad y ayudar a determinar si un aceite es puro y de la calidad buscada para cada botánico en particular.</p>
+<div class="ap-boxes"><div class="ap-box" style="--c:#FF6600;--t:#FFE7D6"><svg aria-hidden="true" class="ap-box-ico" viewbox="0 0 48 48"><path d="M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z" fill="currentColor"></path></svg><div><div class="ap-box-lbl">GC-MS</div><div class="ap-box-big">2 en 1 <span>pruebas</span></div><p class="ap-box-note">La cromatografía separa; la espectrometría de masas identifica.</p></div></div><div class="ap-box" style="--c:#2A8A80;--t:#DCEFEC"><svg aria-hidden="true" class="ap-box-ico" viewbox="0 0 48 48"><path d="M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z" fill="currentColor"></path></svg><div><div class="ap-box-lbl">Componentes por aceite</div><div class="ap-box-big">+100 <span>moléculas</span></div><p class="ap-box-note">Muchos aceites esenciales contienen más de 100 constituyentes.</p></div></div><div class="ap-box" style="--c:#8F5FBF;--t:#EEE6F7"><svg aria-hidden="true" class="ap-box-ico" viewbox="0 0 48 48"><circle cx="24" cy="24" fill="currentColor" r="19"></circle><path d="M15,24.5l6,6 12-12.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"></path></svg><div><div class="ap-box-lbl">Otras pruebas</div><ul class="ap-box-list"><li>Índice de refracción</li><li>Gravedad específica</li><li>Rotación óptica</li><li>Índice de acidez</li><li>Espectroscopia infrarroja</li></ul></div></div></div>
+<section class="ap-card" style="--c:#E8711E;--t:#FDE6D6"><h3 id="gc-ms">Cromatografía de gases y espectrometría de masas (GC-MS)</h3>
+<p>Las pruebas realizadas mediante Cromatografía de Gases y Espectrometría de Masas pueden ayudar a verificar que los componentes contenidos en una muestra de aceite esencial son representativos de lo que debería contener ese aceite esencial en particular.</p>
+<p>La cromatografía de gases y la espectrometría de masas son dos pruebas distintas que suelen realizarse en una muestra de aceite para identificar los componentes que contiene. La espectrometría de masas ayuda a identificar los componentes específicos medidos en la Cromatografía de Gases, por lo que normalmente ambas pruebas se realizan conjuntamente.</p>
+</section><section class="ap-card" style="--c:#2A8A80;--t:#DCEFEC"><h3>Cromatografía de gases</h3>
+<p>La Cromatografía de Gases se abrevia como GC.</p>
+<p>La Cromatografía de Gases separa los componentes de una muestra de aceite esencial y los representa en un gráfico llamado cromatograma. Para empezar, una pequeña cantidad de aceite se inyecta en un inyector caliente, donde se vaporiza. Un gas inerte (gas portador) arrastra el vapor a través de una columna larga y delgada ubicada dentro de un horno. Cada constituyente avanza por la columna a una velocidad diferente, según su volatilidad y su afinidad con el recubrimiento interno de la columna, y por eso sale de ella en un momento distinto. Al salir, un detector registra a) el tiempo que tardó cada constituyente en atravesar la columna (tiempo de retención) y b) la señal de cada constituyente, que permite calcular su porcentaje dentro de la muestra.</p>
+<p>El cromatógrafo de gases traza un gráfico con los resultados. El eje X muestra el tiempo de retención y el eje Y la intensidad de la señal: cada pico es un constituyente y el área bajo el pico indica su proporción en el aceite.</p>
+</section><section class="ap-card" style="--c:#8F5FBF;--t:#EEE6F7"><h3>Espectrometría de masas</h3>
+</section><figure class="ap-fig"><img alt="Esquema del GC-MS" height="400" loading="lazy" src="aprende%20con%20boachem/aprende_calidad_1_gcms.svg" width="640"/><figcaption>Del inyector al cromatograma: así se analiza un aceite esencial.</figcaption></figure>
+<p>La espectrometría de masas, abreviada como MS, se utiliza a menudo junto con la cromatografía de gases, ya que permite identificar cada componente y ayudar a detectar si una muestra contiene algún adulterante.</p>
+<p>Cada compuesto, después de pasar por el cromatógrafo de gases, se introduce en el espectrómetro de masas. El espectrómetro de masas ioniza y fragmenta cada compuesto, separa los fragmentos según su relación masa/carga (m/z) y obtiene un espectro de masas: una especie de «huella digital» que se compara con bibliotecas de referencia para identificar el compuesto.</p>
+<h2>Resultados de las pruebas GC-MS: ¿cómo se pueden utilizar?</h2>
+<p>Los datos recogidos mediante la prueba combinada GC/MS pueden utilizarse para comparar los componentes específicos y sus porcentajes con los de una muestra conocida que posea una pureza fiable y sea de la calidad óptima para el botánico específico.</p>
+<p>Los resultados de la Cromatografía de Gases y la Espectrometría de Masas se utilizan de múltiples maneras, entre ellas las siguientes</p>
+<ul>
+<li>Los niveles inusuales de determinados componentes en el aceite analizado pueden indicar que el aceite es de calidad inferior o ha sido adulterado. Estos resultados pueden servir de advertencia a proveedores, minoristas y fabricantes.</li>
+<li>Los destiladores, que por supuesto ya saben si el aceite que analizan es puro o no, suelen analizar sus aceites para compararlos con destilaciones anteriores.</li>
+<li>Esto les ayuda a evaluar la calidad entre cosechas y destilaciones.</li>
+<li>Si los resultados de la GC/MS determinan que el aceite contiene un nivel inadecuado de ciertos componentes, los destiladores/productores pueden adulterar el aceite para que parezca de mayor calidad.</li>
+<li>Los proveedores y los grandes usuarios finales suelen analizar sus aceites esenciales para garantizar su pureza y calidad.</li>
+<li>Los fabricantes de otras industrias, como la de fragancias personales y la de alimentos y bebidas, en las que la pureza no es una preocupación, utilizan los resultados para identificar si los niveles de los componentes clave son adecuados y, en caso contrario, para modificar potencialmente el aceite hasta que las proporciones de los componentes sean satisfactorias.</li>
+</ul>
+<h2 id="organoleptico">Examen organoléptico de los aceites esenciales</h2>
+<p>En el ámbito de la evaluación y el análisis de los aceites esenciales, el término organoléptico se refiere a la utilización de nuestros cinco sentidos para observar las propiedades físicas de un aceite esencial:</p>
+<ul>
+<li>Aroma</li>
+<li>Color</li>
+<li>Textura</li>
+<li>Viscosidad</li>
+<li>Gusto y sabor (Sin embargo, los aceites esenciales no deben ser ingeridos o tomados internamente por aquellos que no han sido entrenados en el uso interno o no están bajo el cuidado de un profesional calificado).</li>
+</ul>
+<p>Naturalmente, el más importante de nuestros sentidos para probar físicamente un aceite esencial es el olfato. Sin embargo, el color, la textura, el espesor (viscosidad) y el sabor de un aceite esencial también pueden revelar información importante sobre la calidad y las características físicas de un aceite esencial.</p>
+<p>Las pruebas cuantificables que incluyen el análisis GC, la rotación óptica y el índice de refracción son procesos importantes para evaluar un aceite esencial.</p>
+<p>Sin embargo, las pruebas organolépticas también son un paso importante para determinar la calidad, el beneficio y la gratificación que puede ofrecer un aceite esencial o cuando se comparan dos muestras de aceite esencial destiladas del mismo producto botánico. Una muestra de aceite esencial, por ejemplo, puede tener un buen aspecto cuando se analiza por CG, pero el aceite esencial puede parecer aromáticamente plano o no estar “a la altura” aromáticamente.</p>
+<p>El examen organoléptico es muy subjetivo, pero sigue siendo una parte muy útil y necesaria de la evaluación de los aceites esenciales. Además de las pruebas cuantificables, los destiladores y proveedores acreditados también utilizan las pruebas organolépticas para evaluar la calidad y las características de los aceites esenciales.</p>
+<p>Como usuarios de aceites esenciales, también podemos y debemos utilizar el examen organoléptico para evaluar los aceites esenciales. De hecho, todos realizamos algún nivel de prueba organoléptica en cada uno de los aceites esenciales que experimentamos. No es necesario inscribirse en una clase formal para comenzar a realizar pruebas organolépticas de los aceites esenciales, pero estudiar en una escuela de renombre ciertamente le dará una base más sólida y mucha más orientación en el proceso que la que ofrece esta guía.</p>
+<p>Las pruebas organolépticas pueden ser tan casuales o formales como usted quiera al evaluar sus propios aceites esenciales. Mantener un registro de sus propias evaluaciones personales de cada uno de los aceites esenciales con los que trabaja puede ayudarle a crecer en sus propias habilidades de pruebas organolépticas. Cuanto más organizado y detallado sea, más útiles serán sus evaluaciones para su propia referencia actual y futura. Observe cómo describen físicamente los aceites esenciales los expertos en aromaterapia, los autores, los educadores y los proveedores de aceites esenciales de renombre. Practique la realización y el registro de sus propias evaluaciones. Revíselas con el tiempo y observe cómo cambian sus propios aceites esenciales con el tiempo.</p>
+<figure class="ap-fig"><img alt="Examen organoléptico" height="400" loading="lazy" src="aprende%20con%20boachem/aprende_calidad_2_organoleptico.svg" width="640"/><figcaption>Los sentidos también evalúan: aroma, color, textura y viscosidad.</figcaption></figure>
+<section class="ap-card" style="--c:#5A8F29;--t:#E7F0DC"><h3>Aroma</h3>
+<p>Utilizando la Lavandula angustifolia (Lavanda) como ejemplo, el aroma de una muestra particular puede ser muy diferente de otra. El clima, la altitud, las condiciones de cultivo, la experiencia del destilador, la edad del aceite y muchos otros factores pueden influir en la calidad y el aroma de un aceite esencial. A medida que aumente su experiencia en el trabajo con aceites esenciales, su olfato se volverá más “sofisticado” y podrá evaluar y describir intuitivamente el aroma de los aceites esenciales con más facilidad que cuando empieza a trabajar con ellos. Para afinar su evaluación aromática, practique comparando muestras de proveedores de confianza.</p>
+</section><section class="ap-card" style="--c:#1F6B4F;--t:#DFEAE6"><h3>Color</h3>
+<p>Inspeccionar el color y la claridad (es decir, si hay sedimentos o nubosidad) de un aceite esencial puede ser útil para determinar si un aceite esencial es potencialmente problemático. Algunos aceites se vuelven más oscuros a medida que envejecen. El aceite esencial que envejece también puede parecer turbio y puede volverse más viscoso (espeso).</p>
+</section><section class="ap-card" style="--c:#A88500;--t:#F7F0D3"><h3>Textura</h3>
+<p>A diferencia de los aceites portadores, los aceites esenciales no son realmente aceitosos al tacto. No se recomienda “tocar” los aceites esenciales sin diluir, pero puede hacerse una idea general colocando una o dos gotas de un aceite esencial en una tira de fragancia y observando cómo se evapora con el tiempo. Si deja un anillo aceitoso, puede tratarse de un aceite mezclado. Se recomienda practicar esta técnica con aceites esenciales que sepa que no están diluidos y que procedan de proveedores de confianza, para que se familiarice con lo que debe buscar.</p>
+</section><section class="ap-card" style="--c:#E8711E;--t:#FDE6D6"><h3>Viscosidad</h3>
+<p>En términos generales, la viscosidad se refiere al espesor de un aceite esencial u otro fluido aromático. Por ejemplo, debe observar que el pachulí, el sándalo y la mayoría de los totales de CO2 son más viscosos (espesos) que el aceite esencial de menta.</p>
+</section><section class="ap-card" style="--c:#2A8A80;--t:#DCEFEC"><h3>Gusto y sabor</h3>
+<p>Las pruebas organolépticas se relacionan con todos los sentidos, por lo que aquí menciono el gusto y el sabor. Sin embargo, los aceites esenciales no deben ser ingeridos o tomados internamente por aquellos que no han sido entrenados en el uso interno o no están bajo el cuidado de un profesional calificado.</p>
+</section><section class="ap-card" style="--c:#8F5FBF;--t:#EEE6F7"><h3>Pruebas organolépticas de los aceites portadores</h3>
+<p>Aunque este artículo está dedicado al examen organoléptico de los aceites esenciales, el examen organoléptico también es importante para la evaluación de los aceites portadores (aceites vegetales).</p>
+</section><h2 id="otras-pruebas">Otras pruebas cuantificables de calidad y pureza</h2>
+<p>Se pueden utilizar otras pruebas sobre los aceites esenciales. Las pruebas más utilizadas después de la cromatografía de gases y la espectrometría de masas son el índice de refracción y la gravedad específica. Los resultados de estas pruebas se indican a veces en la hoja de datos de seguridad del aceite.</p>
+<section class="ap-card" style="--c:#5A8F29;--t:#E7F0DC"><h3>Índice de refracción</h3>
+<p>Medido por un refractómetro, el índice de refracción de un aceite esencial es un número único que designa la forma en que el aceite responde y desvía la luz. Esencialmente, es una medida que comprueba cómo se altera la velocidad de la luz al pasar por el aceite. El índice de refracción de un aceite puede compararse con el de una muestra fiable.</p>
+</section><section class="ap-card" style="--c:#1F6B4F;--t:#DFEAE6"><h3>Gravedad específica</h3>
+<p>Medida con un densitómetro, la gravedad específica de un aceite esencial es un número único que mide la densidad de un aceite concreto en comparación con la densidad del agua. Las lecturas de la gravedad específica se miden a temperaturas y presiones precisas, ya que la temperatura y la presión pueden afectar a las mediciones. Los aceites particulares tienen rangos conocidos de gravedad específica en los que el aceite se considera no adulterado y puro. Por supuesto, un aceite esencial destilado a partir de una cosecha inferior o destilado incorrectamente también puede dar lugar a lecturas de gravedad específica fuera de la norma.</p>
+<p>Otras posibles pruebas que pueden realizarse en los aceites esenciales son las siguientes</p>
+<ul>
+<li>Rotación óptica</li>
+<li>Índice de acidez</li>
+<li>Espectroscopia de infrarrojos</li>
+</ul>
+</section><div class="ap-boxes"><div class="ap-box" style="--c:#1F6B4F;--t:#DFEAE6"><svg aria-hidden="true" class="ap-box-ico" viewbox="0 0 48 48"><circle cx="24" cy="24" fill="currentColor" r="19"></circle><path d="M15,24.5l6,6 12-12.5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5"></path></svg><div><div class="ap-box-lbl">En BOAchem</div><p class="ap-box-text">Analizamos nuestros aceites por GC-MS y te contamos cómo leer los resultados. ¿Tienes dudas? Escríbenos.</p></div></div></div>
+
+  </article>
+
+</main>
+
+<div id="end-info"></div>
+
+<script>
+  fetch('/menu.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('nav-menu').innerHTML = data;
+    })
+    .catch(error => console.error('Error loading the menu:', error));
+</script>
+<script>
+  fetch('/end-info.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('end-info').innerHTML = data;
+    })
+    .catch(error => console.error('Error loading the menu:', error));
+</script>
+</body>
+</html>
