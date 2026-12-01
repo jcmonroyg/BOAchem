@@ -93,6 +93,38 @@ a.ap-chip:hover { border-color:var(--c); }
   .ap-box-big { font-size:34px; }
 }
 
+
+/* Banner del cuestionario */
+.ap-quiz { display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin:0 0 30px; padding:22px 26px; border-radius:22px; color:#fff;
+  background:linear-gradient(115deg,#FF6600 0%,#E8711E 35%,#8F5FBF 100%); box-shadow:0 8px 24px rgba(255,102,0,.25); text-decoration:none; }
+.ap-quiz-ico { width:64px; height:64px; flex-shrink:0; }
+.ap-quiz-txt { flex:1 1 320px; }
+.ap-quiz-t { font-size:22px; font-weight:700; line-height:1.25; margin:0 0 6px; color:#fff; }
+.ap-quiz-s { font-size:16px; margin:0; color:#fff; }
+.ap-quiz-s b { color:#FFE27A; }
+.ap-quiz-btn { flex-shrink:0; background:#fff; color:#FF6600 !important; font-weight:700; font-size:16px; padding:12px 26px; border-radius:999px;
+  text-decoration:none; box-shadow:0 4px 0 rgba(0,0,0,.15); transition:transform .15s; }
+.ap-quiz:hover .ap-quiz-btn { transform:translateY(-2px); }
+.ap-quiz-note { display:block; font-size:12.5px; opacity:.9; margin-top:6px; color:#fff; }
+@media (max-width:768px) { .ap-quiz { padding:18px; gap:14px; } .ap-quiz-t { font-size:19px; } .ap-quiz-ico { width:48px; height:48px; } }
+
+/* Banner de componentes químicos */
+.ap-comp { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin:-12px 0 30px; padding:20px 26px; border-radius:22px; color:#fff;
+  background:linear-gradient(115deg,#1F6B4F 0%,#2A8A80 55%,#5A8F29 100%); box-shadow:0 8px 24px rgba(31,107,79,.25); text-decoration:none; }
+.ap-comp-img { width:170px; flex-shrink:0; background:#fff; border-radius:16px; padding:6px; box-shadow:0 6px 18px rgba(0,0,0,.2);
+  transform:rotate(-2deg); transition:transform .2s; }
+.ap-comp-img img { display:block; width:100%; height:auto; border-radius:11px; }
+.ap-comp:hover .ap-comp-img { transform:rotate(0deg) scale(1.03); }
+.ap-comp-txt { flex:1 1 320px; }
+.ap-comp-t { font-size:22px; font-weight:700; line-height:1.25; margin:0 0 10px; color:#fff; }
+.ap-comp-t span { color:#FFE27A; }
+.ap-comp-s { font-size:15px; margin:0 0 10px; color:#fff; }
+.ap-comp-tags { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+.ap-comp-tags span { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:4px 12px; font-size:13.5px; color:#fff; }
+.ap-comp-btn { flex-shrink:0; background:#fff; color:#1F6B4F !important; font-weight:700; font-size:16px; padding:12px 26px; border-radius:999px;
+  text-decoration:none; box-shadow:0 4px 0 rgba(0,0,0,.15); transition:transform .15s; }
+.ap-comp:hover .ap-comp-btn { transform:translateY(-2px); }
+@media (max-width:768px) { .ap-comp { padding:18px; gap:16px; } .ap-comp-t { font-size:19px; } .ap-comp-img { width:140px; } }
 </style>
 </head>
 <body>
@@ -122,6 +154,26 @@ a.ap-chip:hover { border-color:var(--c); }
 <div class='pdf_container'><a href='aprende_adulteracion.html' style='--c:#5A8F29'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#5A8F29'/></svg><p class='pdf'>Adulteración</p></a></div>
 <div class='pdf_container'><a href='aprende_calidad.html' class='actual' aria-current='page' style='--c:#1F6B4F'><svg class='img_pdf' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='#1F6B4F'/></svg><p class='pdf'>Calidad y GC-MS</p></a></div>
   </nav>
+
+  <a class="ap-quiz" href="cuestionario.html">
+    <svg class="ap-quiz-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#fff" opacity=".2"/><path d="M32,10C40,21 48,30 48,39A16,16 0 1 1 16,39C16,30 24,21 32,10Z" fill="#fff"/><text x="32" y="47" font-family="Arial" font-size="20" font-weight="700" fill="#FF6600" text-anchor="middle">?</text></svg>
+    <div class="ap-quiz-txt">
+      <p class="ap-quiz-t">¿Cuánto sabes de los aceites esenciales?</p>
+      <p class="ap-quiz-s">¡Haz este divertido cuestionario y si sacas un puntaje de <b>+90%</b> gana un <b>aceite esencial GRATIS*</b>!</p>
+      <span class="ap-quiz-note">*Válido en compras superiores a $120.000 COP.</span>
+    </div>
+    <span class="ap-quiz-btn">Hacer el cuestionario</span>
+  </a>
+
+  <a class="ap-comp" href="aprende_componentes.html">
+    <div class="ap-comp-img"><img src="aprende%20con%20boachem/aprende_componentes_limoneno.webp" alt="Molécula de limoneno y su concentración en lavanda, citronela, pronto alivio y romero" width="374" height="437" loading="lazy"></div>
+    <div class="ap-comp-txt">
+      <p class="ap-comp-t">¡No hay nada más natural que la química! <span>Mira de cerca los componentes de los aceites esenciales</span></p>
+      <p class="ap-comp-s">Ejemplo: el <b>limoneno</b> aparece en 4 de los 5 aceites, ¡y llega al 30 % en el pronto alivio!</p>
+      <div class="ap-comp-tags"><span>Antiinflamatorio y antioxidante</span><span>Huele a naranja</span><span>C₁₀H₁₆</span></div>
+    </div>
+    <span class="ap-comp-btn">Explorar los componentes</span>
+  </a>
 
   <article class="ap-art">
     <div class="ap-bar"></div>
