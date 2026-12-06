@@ -21,7 +21,7 @@
       "orange-message": "45 unidades en stock",
       "agotado": false,
       "yellow-banner": "",
-      "imagen": "tienda imgs/Lavanda.jpg",
+      "imagen": "tienda imgs/Lavanda.webp",
       "activo": true
     },
     {
@@ -36,7 +36,7 @@
       "orange-message": "172 unidades en stock",
       "agotado": false,
       "yellow-banner": "",
-      "imagen": "tienda imgs/Citronela.jpg",
+      "imagen": "tienda imgs/Citronela.webp",
       "activo": true
     },
     {
@@ -51,7 +51,7 @@
       "orange-message": "21 unidades en stock",
       "agotado": false,
       "yellow-banner": "",
-      "imagen": "tienda imgs/Oregano.jpg",
+      "imagen": "tienda imgs/Oregano.webp",
       "activo": true
     },
     {
@@ -66,7 +66,7 @@
       "orange-message": "37 unidades en stock",
       "agotado": false,
       "yellow-banner": "",
-      "imagen": "tienda imgs/Romero.jpg",
+      "imagen": "tienda imgs/Romero.webp",
       "activo": true
     },
     {
@@ -96,7 +96,7 @@
       "orange-message": "12 unidades en stock",
       "agotado": false,
       "yellow-banner": "",
-      "imagen": "tienda imgs/Pronto Alivio.jpg",
+      "imagen": "tienda imgs/Pronto Alivio.webp",
       "activo": true
     },
     {

@@ -17,9 +17,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="carrito.css">
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
   <style>
     /* ===== CAMBIA AQUÍ: número de columnas de productos en celulares (1, 2 o 3) ===== */
-    :root { --columnas-movil: 3; }
+    :root { --columnas-movil: 2; }
 
     /* ===== CAMBIA AQUÍ: tamaño de letra de la tienda en celulares =====
        16px es el normal del navegador. Más pequeño = letra más pequeña (recomendado entre 13px y 15px). */
@@ -70,14 +71,7 @@
 
   <script src="tienda-config.js"></script>
   <script src="carrito.js"></script>
-  <script>
-  fetch('/menu.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('nav-menu').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+  <script src="menu.js"></script>
 <script>
   fetch('/end-info.html')
     .then(response => response.text())

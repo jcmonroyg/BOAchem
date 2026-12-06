@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://boachem.com/aprende_seguridad.html">
 <meta property="og:image" content="https://boachem.com/LOGO.jpg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
 <meta name="author" content="BOAchem">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -214,14 +215,7 @@ a.ap-chip:hover { border-color:var(--c); }
 
 <div id="end-info"></div>
 
-<script>
-  fetch('/menu.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('nav-menu').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+<script src="menu.js"></script>
 <script>
   fetch('/end-info.html')
     .then(response => response.text())

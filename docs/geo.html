@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -15,131 +15,103 @@
 <meta property="og:image" content="https://boachem.com/LOGO.jpg">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="servicios.css">
 <meta name="author" content="Camilo M.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 </head>
- 
-<body>
+<body class="sv tema-geo">
 
 <div id="nav-menu"></div>
 
-   
- <!--TERMINA EL WELLCOME + index-->
-
-<div style="height:100%;"> <!--EMPIEZA EL CONTENIDO REGULAR DEL DOCUMENTO: HEADER, CONTENT, FOODER-->
-
-
-<div class="portada_2nd" style="background-image:url('home imgs/5.webp');background-attachment: fixed;width:100%;background-position: center;position:relative;">
-    <h1 id="coolbox" style="position:absolute; left:40px"> Geoestadística <br> Mapas de contorno, Exploración, Plumas de contaminación </h1>
-         
+<header class='sv-hero' style="background-image:url('home imgs/5.webp')"><div class='sv-hero-in'><span class='sv-eyebrow'>Análisis espacial</span><h1>Geoestadística: tus datos sobre el mapa</h1><p class='sv-lead'>Mapas de contorno, mapas de calor y kriging para exploración, minería, medio ambiente y cualquier dato con ubicación.</p><ul class='sv-hero-tags'><li>Mapas de contorno</li><li>Mapas de calor</li><li>Kriging</li><li>Plumas de contaminación</li></ul></div></header><nav class='sv-nav' aria-label='En esta página'><div class='sv-nav-in'><span class='sv-nav-lbl'>En esta página</span><a href='#mapas'>Geoestadística</a><a href='#aplicaciones'>Aplicaciones</a><a href='#calor'>Mapas de calor</a><a href='#krig'>Kriging</a></div></nav><main class='sv-main'>
+<p class='sv-intro'>La geoestadística analiza fenómenos que varían en el espacio. A diferencia de la estadística tradicional, considera no solo los valores de una variable, sino también cómo se relacionan según su ubicación.</p>
+<div class='sv-boxes'>
+<div class='sv-box '><svg class='sv-box-ico' viewBox='0 0 48 48' aria-hidden='true'><path d='M4 10l12-5 16 6 12-5v32l-12 5-16-6-12 5z' fill='currentColor'/><path d='M16 5v32M32 11v32' stroke='#fff' stroke-width='2.5' opacity='.6'/></svg><div><div class='sv-box-lbl'>Técnicas</div><div class='sv-box-big'>3 <span>herramientas</span></div><p>Mapas de contorno, mapas de calor y kriging.</p></div></div>
+<div class='sv-box b2'><svg class='sv-box-ico' viewBox='0 0 48 48' aria-hidden='true'><rect x='6' y='26' width='8' height='16' rx='2' fill='currentColor'/><rect x='20' y='16' width='8' height='26' rx='2' fill='currentColor'/><rect x='34' y='6' width='8' height='36' rx='2' fill='currentColor'/></svg><div><div class='sv-box-lbl'>Correlación espacial</div><div class='sv-box-big'>1 <span>semivariograma</span></div><p>El modelo que describe cómo cambia un dato con la distancia.</p></div></div>
+<div class='sv-box b3'><svg class='sv-box-ico' viewBox='0 0 48 48' aria-hidden='true'><path d='M24 44S9 29 9 19a15 15 0 0 1 30 0c0 10-15 25-15 25z' fill='currentColor'/><circle cx='24' cy='19' r='6' fill='#fff'/></svg><div><div class='sv-box-lbl'>Campos de aplicación</div><div class='sv-box-big'>6 <span>sectores</span></div><p>Geología, minería, agricultura, medio ambiente, hidrología y salud pública.</p></div></div>
 </div>
 
-
-
-
-<div id="outer" style = "margin:auto;">
-    <div id="inn1" style="float:left;position:sticky;top:0;"><br>
-    
-                <li >
-                    <li><a href="geo.html#geo">Geoestadística</a></li>
-                    <li><a href="geo.html#calor"> Mapas de "calor" </a></li>
-                    <li><a href="geo.html#krig"> Kriging </a></li>
-                  
-                </li>
-    
-    </div>
-    <div id="inn2">
-        <h2 id="geo"> Geoestadística </h2>
-
-<img src="geo/map.webp"" style="width:100%;">
-<p>
-
-La geoestadística es una rama de la estadística que se enfoca en el análisis de fenómenos que varían en el espacio geográfico. A diferencia de la estadística tradicional, la geoestadística considera no solo los valores de una variable, sino también la correlación espacial entre ellos, es decir, cómo cambian en función de su ubicación. Esto la hace especialmente útil en campos donde la distribución espacial de los datos es crucial, como la geología, la minería, la agricultura, el medio ambiente, la hidrología y la salud pública.<br><br>
-
-¡Mira con detenimiento la imagen que mostramos arriba!. Cualquier propiedad/dato puede ser graficado en un mapa espacial. No solo ofrecemos la generación de mapas de contorno y mapas de "calor" para propiedades fisicoquímicas (contaminantes, compuestos de interes para minería, concentración de nutrientes, etc.) podemos ayudarte a crear mapas con observaciones tan únicas y originales como: <br><br>
-
-&bull;Cantidad de palomas vistas <br> 
-<img src="geo/paloma.jpg"" style="width:10%;"><br>
-&bull;Autos rojos <br>
-<img src="geo/pichi.jpeg"" style="width:10%;"><br>
-&bull;Número de robos <br>
-<img src="geo/rober.jpg"" style="width:10%;"><br>
-&bull;Gatos callejeros <br>
-<img src="geo/cats.jpeg"" style="width:10%;"><br>
-&bull; ETC, ETC, ETC ... <br>
-
-
-<h2 id="calor"> Mapas de "calor" </h2>
-
-<p>
-Los mapas de calor (o heatmaps) son representaciones gráficas que permiten visualizar la intensidad o densidad de una variable en un área determinada mediante el uso de colores. Generalmente, los colores más cálidos (como el rojo o el naranja) indican valores altos o concentraciones elevadas, mientras que los colores fríos (como el azul o el verde) representan valores bajos.<br><br>
-
-<img src="geo/heat1.webp"" style="width:100%;"><br>
-
-Estos mapas son herramientas muy útiles para detectar patrones, identificar zonas críticas o destacar tendencias en grandes volúmenes de datos. En el contexto espacial, se utilizan comúnmente en geoestadística, análisis geográfico y sistemas de información geográfica (SIG) para mostrar, por ejemplo, la distribución de enfermedades, la densidad poblacional, la contaminación ambiental o la intensidad de ventas en diferentes regiones.
-<img src="geo/heat2.webp"" style="width:100%;"><br>
-<img src="geo/heat3.webp"" style="width:100%;"><br>
-</p>
-
-
-<h2 id="krig"> Kriging </h2>
-<p>
-
-El kriging es una técnica de interpolación geoestadística utilizada para estimar valores de una variable en ubicaciones no muestreadas, basándose en los valores conocidos en puntos cercanos y en la correlación espacial entre ellos. A diferencia de métodos simples como la media ponderada o la interpolación lineal, el kriging considera no solo la distancia entre los puntos, sino también la estructura de variabilidad espacial, que se describe mediante un modelo matemático llamado semivariograma.
-
-<br><br>
-Modelos de Semivariogramas
-
-<img src="geo/semi.png"" style="width:100%;"><br>
-
-<img src="geo/krig.png"" style="width:100%;"><br>
-
-</p>
-
-
-</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
+<section class='sv-sec' id='mapas'>
+<p class='sv-kicker'>Mapas de contorno</p>
+<h2>Cualquier dato puede verse en un mapa</h2>
+<div class='sv-split'>
+<div>
+<p>Generamos mapas de contorno y de calor para propiedades fisicoquímicas: contaminantes, compuestos de interés para minería, concentración de nutrientes y más.</p>
+<p>¡Y también para observaciones tan originales como quieras! Por ejemplo:</p>
+<ul class='sv-chips lleno'><li>Palomas vistas</li><li>Autos rojos</li><li>Número de robos</li><li>Gatos callejeros</li><li>…y lo que imagines</li></ul>
 </div>
-
+<figure class='sv-fig '><img src='geo/map.webp' alt='Mapa de contorno geoestadístico' loading='lazy'><figcaption>Mapa de contorno elaborado a partir de datos puntuales.</figcaption></figure>
 </div>
+</section>
 
+<section class='sv-sec' id='aplicaciones'>
+<p class='sv-kicker'>Aplicaciones</p>
+<h2>¿Dónde se usa la geoestadística?</h2>
+<div class='sv-cards'>
+<div class='sv-card' id='explora'><svg class='sv-card-ico' viewBox='0 0 48 48' aria-hidden='true'><circle cx='24' cy='24' r='19' fill='none' stroke='currentColor' stroke-width='4'/><circle cx='24' cy='24' r='11' fill='none' stroke='currentColor' stroke-width='4'/><circle cx='24' cy='24' r='4' fill='currentColor'/></svg><h3>Exploración y minería</h3><p>Ubicar y estimar zonas de interés a partir de muestras de suelo, roca o perforaciones.</p></div>
+<div class='sv-card b2' id='contaminacion'><svg class='sv-card-ico' viewBox='0 0 48 48' aria-hidden='true'><path d='M24,4C30,13 38,21 38,29A14,14 0 1 1 10,29C10,21 18,13 24,4Z' fill='currentColor'/></svg><h3>Plumas de contaminación</h3><p>Delimitar la extensión de un contaminante en suelos o aguas y seguir su evolución.</p></div>
+<div class='sv-card b3'><svg class='sv-card-ico' viewBox='0 0 48 48' aria-hidden='true'><path d='M8 40C8 18 22 8 42 6c0 22-12 34-30 34z' fill='currentColor'/><path d='M8 40L28 20' stroke='#fff' stroke-width='3' stroke-linecap='round'/></svg><h3>Agricultura</h3><p>Mapas de nutrientes y propiedades del suelo para manejar cada lote según su necesidad.</p></div>
+<div class='sv-card '><svg class='sv-card-ico' viewBox='0 0 48 48' aria-hidden='true'><circle cx='17' cy='15' r='7' fill='currentColor'/><circle cx='33' cy='17' r='6' fill='currentColor' opacity='.7'/><path d='M3 40c0-8 6-13 14-13s14 5 14 13z' fill='currentColor'/><path d='M27 40c0-5-1-8-3-11 2-1 6-2 9-2 7 0 12 4 12 13z' fill='currentColor' opacity='.7'/></svg><h3>Salud pública</h3><p>Distribución de enfermedades, densidad poblacional y zonas críticas.</p></div>
+</div>
+</section>
 
+<section class='sv-sec' id='calor'>
+<p class='sv-kicker'>Mapas de calor</p>
+<h2>Intensidad y densidad de un vistazo</h2>
+<p>Los mapas de calor (<em>heatmaps</em>) representan la intensidad de una variable mediante colores: los cálidos, como el rojo o el naranja, indican valores altos; los fríos, como el azul o el verde, valores bajos.</p>
+<p>Son muy útiles para detectar patrones, identificar zonas críticas y destacar tendencias en grandes volúmenes de datos, por ejemplo en la contaminación ambiental o la intensidad de ventas por región.</p>
+<figure class='sv-fig ancho'><img src='geo/heat1.webp' alt='Mapa de calor' loading='lazy'><figcaption>Ejemplo de mapa de calor.</figcaption></figure>
+<div class='sv-galeria'>
+<figure class='sv-fig '><img src='geo/heat2.webp' alt='Mapa de calor, ejemplo 2' loading='lazy'><figcaption>Distribución espacial de una variable.</figcaption></figure>
+<figure class='sv-fig '><img src='geo/heat3.webp' alt='Mapa de calor, ejemplo 3' loading='lazy'><figcaption>Zonas críticas resaltadas.</figcaption></figure>
+</div>
+</section>
+
+<section class='sv-sec' id='krig'>
+<p class='sv-kicker'>Kriging</p>
+<h2>Estimar donde no se ha medido</h2>
+<p>El kriging estima valores en ubicaciones no muestreadas a partir de los puntos cercanos. A diferencia de la media ponderada o la interpolación lineal, considera la estructura de variabilidad espacial, descrita por un modelo llamado <strong>semivariograma</strong>.</p>
+<figure class='sv-fig ancho'><img src='servicios%20imgs/geo_kriging.svg' alt='Del muestreo al mapa' loading='lazy'><figcaption>De los puntos medidos al mapa completo (ejemplo ilustrativo).</figcaption></figure>
+<div class='sv-split'>
+<figure class='sv-fig '><img src='servicios%20imgs/geo_semivariograma.svg' alt='Semivariograma' loading='lazy'><figcaption>Efecto pepita, meseta y alcance.</figcaption></figure>
+<div>
+<div class='sv-note'><h3>Efecto pepita</h3><p>La variación a distancias muy cortas, debida al error de medición o a variaciones a microescala.</p></div>
+<div class='sv-note b2'><h3>Meseta</h3><p>El valor máximo de la semivarianza: la variabilidad total del fenómeno.</p></div>
+<div class='sv-note b3'><h3>Alcance</h3><p>La distancia a partir de la cual dos puntos dejan de estar correlacionados.</p></div>
+</div>
+</div>
+<div class='sv-galeria'>
+<figure class='sv-fig '><img src='geo/semi.png' alt='Modelos de semivariogramas' loading='lazy'><figcaption>Modelos de semivariogramas.</figcaption></figure>
+<figure class='sv-fig '><img src='geo/krig.png' alt='Interpolación por kriging' loading='lazy'><figcaption>Resultado de una interpolación por kriging.</figcaption></figure>
+</div>
+</section>
+
+<aside class='sv-cta'><div><p class='sv-cta-t'>¿Tienes datos con coordenadas?</p><p>Convertimos tus mediciones en mapas claros para tomar decisiones.</p></div><div class='sv-cta-btns'><a class='sv-btn blanco' href='https://wa.me/573204126204?text=%5BWeb%5D%20Hola%20BOAchem%2C%20quiero%20un%20an%C3%A1lisis%20geoestad%C3%ADstico%20de%20mis%20datos.' target='_blank' rel='noopener'>Escríbenos por WhatsApp</a><a class='sv-btn borde' href='contacme.html'>Formulario de contacto</a></div></aside>
+</main>
 
 <div id="end-info"></div>
 
-
-</div> 
-
-
-<script>
-  fetch('/menu.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('nav-menu').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+<script src="menu.js"></script>
 <script>
   fetch('/end-info.html')
     .then(response => response.text())
-    .then(data => {
-      document.getElementById('end-info').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+    .then(data => { document.getElementById('end-info').innerHTML = data; })
+    .catch(error => console.error('Error loading the footer:', error));
 
+  /* resalta en el índice la sección que se está leyendo */
+  (function () {
+    var links = document.querySelectorAll('.sv-nav a');
+    if (!('IntersectionObserver' in window) || !links.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+  })();
+</script>
 </body>
 </html>

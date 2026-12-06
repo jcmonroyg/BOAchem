@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://boachem.com/cuestionario.html">
 <meta property="og:image" content="https://boachem.com/LOGO.jpg">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
 <meta name="author" content="BOAchem">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -176,7 +177,7 @@ root.innerHTML = `
       <div class="score" id="scoreTxt"></div>
       <div class="pct" id="pctTxt"></div>
       <p class="invite">Aprende todo esto y mucho más con nosotros. BOAchem te acompaña en todo el camino, lee todo nuestro material didáctico aquí:<br>
-        <a href="https://boachem.com/aprende_beneficios.html" target="_blank" rel="noopener">boachem.com</a></p>
+        <a href="https://boachem.com" target="_blank" rel="noopener">boachem.com</a></p>
       <div class="rule">🎁 Si obtienes un puntaje de <b>90% o más</b>, ganas un código promocional para un <b>aceite esencial gratis*</b>.<br><small class="fine">*Válido en compras superiores a $120.000 COP.</small></div>
       <div class="promo hidden" id="promo">
         <div style="font-size:20px;font-weight:800">🎉 ¡Ganaste un aceite esencial gratis*!</div>
@@ -372,14 +373,7 @@ init();
 
 <div id="end-info"></div>
 
-<script>
-  fetch('/menu.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('nav-menu').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+<script src="menu.js"></script>
 <script>
   fetch('/end-info.html')
     .then(response => response.text())

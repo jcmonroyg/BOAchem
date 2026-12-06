@@ -1,88 +1,81 @@
+<!-- MENÚ DEL SITIO: aquí se agregan o quitan enlaces.
+     El estilo está en menu.css y el comportamiento en menu.js. -->
 
+    <!-- barra del celular: logo + botón hamburguesa -->
+    <label for="show-menu" class="show-menu">
+      <a href="index.html"><img class="logo" src="LOGO-blanco.png" alt="BOAchem"></a>
+      <img class="burger" src="menu.svg" alt="Menú">
+    </label>
+    <input type="checkbox" id="show-menu" role="button" aria-label="Abrir menú">
 
-  <label for="show-menu" class="show-menu" style="height:40px;text-align:left;">
-    <a href="index.html" style="padding:0px;margin:0px;">    <img src="LOGO times.bmp" style="height:40px;" /> </a> <img src="menu.svg" style="height:40px;"></label>
-    <input type="checkbox" id="show-menu" role="button">
-
-<div style= "position:absolute;width:100%;height:40px;background-color:#e9eaea;z-index:-100;text-align:center;font-size:12px;"> <p>BOAchem: Beauty Of Analytics & Chemistry</p> </div>
-
-    <ul>
-                <li style="padding:0px;margin:0px;" >
-                  <a href="index.html" style="padding:0px;margin:1px;">    <img src="LOGO times.bmp" style="height:40px;padding:0px;margin:0px;" />    </a>
-                </li>
+    <!-- logo en computador -->
+    <ul class="menu-logo">
+      <li><a href="index.html"><img class="logo" src="LOGO-blanco.png" alt="BOAchem"></a></li>
     </ul>
 
-        <ul id="menu">
-                <li >
-                  <a href="index.html"    > Inicio</a>
-                </li>
+    <ul id="menu">
+      <li><a href="index.html">Inicio</a></li>
 
-                <li >
-                  <a href="somos.html" > Quienes Somos</a>
-                  <ul class="hidden">
-                    <li><a href="somos.html#vision ">Misión</a></li>
-                    <li><a href="somos.html#mision ">Visión</a></li>
-                    <li><a href="somos.html#equipo ">Nuestro equipo</a></li>
-					<li><a href="https://boachem.com/MBA.pdf">MBA</a></li>
-                  </ul>
-                </li>
-
-                <li >
-                  <a href="consulting.html" > Consultoría </a>
-                  <ul class="hidden">
-                    <li><a href="consulting.html#iso17025">ISO/IEC 17025</a></li>
-                    <li><a href="consulting.html#farma">Farmacéutica</a></li>
-		            <li><a href="consulting.html#ambiental">Ambiental</a></li>
-                    <li><a href="consulting.html#alimentos">Alimentos</a></li>
-                    <li><a href="consulting.html#fq">Fisicoquímica</a></li>
-                    <li><a href="consulting.html#croma">Cromatografía</a></li>
-		            <li><a href="consulting.html#val">Validaciones analíticas</a></li>
-                    <li><a href="consulting.html#audit">Auditoria</a></li>
-                  </ul>
-                </li>
-
-                <li >
-                  <a href="products.html" > Productos </a>
-                  <ul class="hidden">
-                    <li><a href="products.html">Aceites Esenciales</a></li>
-                    <li><a href="products.html"> Hidrolatos </a></li>
-                    <li><a href="products.html"> Extractos </a></li>
-                    <li><a href="glosario.html"> Glosario de aceites </a></li>
-                  </ul>
-                </li>
-
-                <li >
-                  <a href="hidro.html"  > Hidrodestilación </a>
-                  <ul class="hidden">
-                    <li><a href="hidro.html#hidro">Servicio de hidrodestilación</a></li>
-                    <li><a href="hidro.html#ferme">Fermentación</a></li>
-                  </ul>
-                </li>
-
-                <li >
-                  <a href="python.html" > Automatización digital</a>
-                  <ul class="hidden">
-                    <li><a href="python.html#excel">EXCEL</a></li>
-                    <li><a href="python.html#vba">MAKROS VBA</a></li>
-                    <li><a href="python.html#python">Python</a></li>
-                  </ul>
-                </li>
-
-                <li >
-                  <a href="geo.html" > Geoestadística</a>
-                  <ul class="hidden">
-                    <li><a href="geo.html#mapas">Mapas de contorno</a></li>
-                    <li><a href="geo.html#explora">Exploración</a></li>
-                    <li><a href="geo.html#contaminacion">Plumas de contaminación</a></li>
-                  </ul>
-                </li>
-
-                <li >
-                  <a href="contacme.html"  > Contáctanos </a>
-                </li>
-                <li style="background-color: red !important;">
-  <a href="tienda.html" style="background-color: red !important; color: white !important;"> Tienda </a>
-</li>
-
+      <li>
+        <a href="somos.html">Quienes Somos</a>
+        <ul class="hidden">
+          <li><a href="somos.html#mision">Misión</a></li>
+          <li><a href="somos.html#vision">Visión</a></li>
+          <li><a href="somos.html#equipo">Nuestro equipo</a></li>
         </ul>
+      </li>
 
+      <li>
+        <a href="consulting.html">Consultoría</a>
+        <ul class="hidden">
+          <li><a href="consulting.html#iso17025">ISO/IEC 17025</a></li>
+          <li><a href="consulting.html#farma">Farmacéutica</a></li>
+          <li><a href="consulting.html#ambiental">Ambiental</a></li>
+          <li><a href="consulting.html#alimentos">Alimentos</a></li>
+          <li><a href="consulting.html#fq">Fisicoquímica</a></li>
+          <li><a href="consulting.html#croma">Cromatografía</a></li>
+          <li><a href="consulting.html#val">Validaciones analíticas</a></li>
+          <li><a href="consulting.html#audit">Auditoria</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="products.html">Productos</a>
+        <ul class="hidden">
+          <li><a href="products.html">Aceites Esenciales</a></li>
+          <li><a href="products.html">Hidrolatos</a></li>
+          <li><a href="products.html">Extractos</a></li>
+          <li><a href="glosario.html">Glosario de aceites</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="hidro.html">Hidrodestilación</a>
+        <ul class="hidden">
+          <li><a href="hidro.html#hidro">Servicio de hidrodestilación</a></li>
+          <li><a href="hidro.html#ferme">Fermentación</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="python.html">Automatización digital</a>
+        <ul class="hidden">
+          <li><a href="python.html#excel">EXCEL</a></li>
+          <li><a href="python.html#vba">MAKROS VBA</a></li>
+          <li><a href="python.html#python">Python</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="geo.html">Geoestadística</a>
+        <ul class="hidden">
+          <li><a href="geo.html#mapas">Mapas de contorno</a></li>
+          <li><a href="geo.html#explora">Exploración</a></li>
+          <li><a href="geo.html#contaminacion">Plumas de contaminación</a></li>
+        </ul>
+      </li>
+
+      <li><a href="contacme.html">Contáctanos</a></li>
+
+      <li class="nav-cta"><a href="tienda.html">Tienda</a></li>
+    </ul>

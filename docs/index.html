@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -15,8 +15,14 @@
 <meta property="og:image" content="https://boachem.com/LOGO.jpg">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
 <meta name="author" content="Camilo M.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1f18">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -47,63 +53,311 @@
  ]
 }
 </script>
+
+<style>
+/* ==========================================================
+   PORTADA MODERNA — estilos solo para index.html (body.home)
+   El menú tiene su propio archivo: menu.css / menu.js / menu.html
+   ========================================================== */
+.home{
+  --verde:#016946;
+  --menta:#3ecf8e;
+  --tinta:#0b1f18;
+  --rojo:#e11d2e;
+  --vidrio:rgba(11,31,24,.55);
+  --borde:rgba(255,255,255,.14);
+  --radio:18px;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--tinta);
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+}
+.home p{line-height:1.6;}
+
+/* ---------- VIDEO DE PORTADA "Florece con nosotros" ---------- */
+.home .video-portada{
+  position:relative; height:100vh; height:100svh; min-height:420px;
+  overflow:hidden; background:#000 url('home imgs/florece-poster.webp') center/cover no-repeat;
+}
+.home .video-portada video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:center; display:block;
+}
+.home .video-portada::after{ /* sombra suave abajo para que el texto siempre se lea */
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 40%),
+             linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%);
+}
+.home .video-portada .lema{
+  position:absolute; z-index:2; right:clamp(20px,5vw,72px); bottom:clamp(28px,8vh,84px);
+  margin:0; color:#fff; text-align:right;
+  font-size:clamp(2.6rem,7.5vw,6.8rem); font-weight:800; line-height:.98; letter-spacing:-.03em;
+  text-shadow:0 4px 30px rgba(0,0,0,.45);
+}
+.home .video-portada .bajar{z-index:2; left:clamp(20px,5vw,72px); transform:none; bottom:clamp(28px,8vh,84px);}
+@media (max-width:700px){
+  .home .video-portada .lema{font-size:clamp(2.4rem,13vw,3.6rem); bottom:90px;}
+}
+
+/* ---------- PORTADA ---------- */
+.home .hero,
+.home .panel{
+  position:relative; overflow:hidden; isolation:isolate;
+  background-size:cover; background-position:center; background-attachment:fixed;
+}
+.home .hero{min-height:100vh; min-height:100svh; display:flex; align-items:center;}
+.home .hero::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    radial-gradient(ellipse at 15% 60%,rgba(1,105,70,.55),transparent 60%),
+    linear-gradient(90deg,rgba(6,18,14,.88) 0%,rgba(6,18,14,.55) 45%,rgba(6,18,14,.15) 100%);
+}
+.home .hero-inner{
+  width:min(1200px,100%); margin:0 auto;
+  padding:120px clamp(20px,5vw,64px) 80px;
+}
+.home .eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:7px 14px; border-radius:999px;
+  background:rgba(255,255,255,.08); border:1px solid var(--borde);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.85);
+}
+.home .eyebrow::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--menta); box-shadow:0 0 12px var(--menta);}
+.home .hero h1{
+  font-size:clamp(2.3rem,5.6vw,4.6rem); line-height:1.04; font-weight:800; letter-spacing:-.03em;
+  margin:22px 0 18px; max-width:15ch;
+}
+.home .hero h1 span{
+  background:linear-gradient(90deg,#fff 0%,var(--menta) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.home .hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem); color:rgba(255,255,255,.78); max-width:46ch; margin:0 0 34px;}
+.home .tags{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 36px; padding:0; list-style:none;}
+.home .tags li{
+  float:none; display:block;
+  padding:6px 14px; border-radius:999px; font-size:.85rem; font-weight:500;
+  background:rgba(255,255,255,.08); border:1px solid var(--borde);
+}
+
+/* botones */
+.home .acciones{display:flex; flex-wrap:wrap; gap:12px;}
+.home .btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 26px; border-radius:999px;
+  font-weight:700; font-size:.95rem; text-decoration:none; color:#fff;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.home .btn svg{width:18px; height:18px; transition:transform .2s ease;}
+.home .btn:hover svg{transform:translateX(4px);}
+.home .btn-primario{background:var(--verde); box-shadow:0 10px 28px rgba(1,105,70,.45);}
+.home .btn-primario:hover{background:#028a5c; transform:translateY(-2px);}
+.home .btn-vidrio{
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+}
+.home .btn-vidrio:hover{background:rgba(255,255,255,.2); transform:translateY(-2px);}
+
+.home .bajar{
+  position:absolute; left:50%; bottom:28px; transform:translateX(-50%);
+  width:26px; height:42px; border:2px solid rgba(255,255,255,.5); border-radius:14px;
+}
+.home .bajar::after{
+  content:""; position:absolute; left:50%; top:8px; width:4px; height:8px; margin-left:-2px;
+  border-radius:2px; background:#fff; animation:rueda 1.8s ease-in-out infinite;
+}
+@keyframes rueda{0%{opacity:0; transform:translateY(0);} 30%{opacity:1;} 100%{opacity:0; transform:translateY(14px);}}
+
+/* intro de servicios */
+.home .intro{
+  text-align:center; padding:96px 20px 56px;
+  background:radial-gradient(ellipse at top,rgba(1,105,70,.35),transparent 70%),var(--tinta);
+}
+.home .intro h2{font-size:clamp(1.8rem,3.4vw,2.7rem); font-weight:800; letter-spacing:-.02em; margin:16px 0 10px;}
+.home .intro p{color:rgba(255,255,255,.65); max-width:56ch; margin:0 auto;}
+
+/* paneles de servicio */
+.home .panel{min-height:78vh; display:flex; align-items:center;}
+.home .panel::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(90deg,rgba(6,18,14,.82) 0%,rgba(6,18,14,.35) 55%,rgba(6,18,14,.1) 100%);
+}
+.home .panel.der::before{background:linear-gradient(270deg,rgba(6,18,14,.82) 0%,rgba(6,18,14,.35) 55%,rgba(6,18,14,.1) 100%);}
+.home .panel-inner{width:min(1200px,100%); margin:0 auto; padding:80px clamp(20px,5vw,64px); display:flex;}
+.home .panel.der .panel-inner{justify-content:flex-end;}
+.home .tarjeta{
+  max-width:520px; padding:clamp(28px,4vw,44px);
+  background:rgba(11,31,24,.45);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  border:1px solid var(--borde); border-radius:26px;
+  box-shadow:0 30px 60px rgba(0,0,0,.3);
+}
+.home .num{font-size:.8rem; font-weight:700; letter-spacing:.18em; color:var(--menta);}
+.home .tarjeta h2{font-size:clamp(1.6rem,3vw,2.4rem); line-height:1.1; font-weight:800; letter-spacing:-.02em; margin:12px 0 14px;}
+.home .tarjeta p{color:rgba(255,255,255,.75); margin:0 0 28px; padding:0;}
+
+/* pie de página */
+.home #end-info > div{background:#06120e;}
+.home #end-info > div > div{background:transparent !important; color:rgba(255,255,255,.7) !important; padding:28px 20px !important;}
+.home #end-info > div > div:first-child{border-top:1px solid var(--borde); border-bottom:1px solid var(--borde); color:var(--menta) !important; font-weight:600; letter-spacing:.04em;}
+
+/* aparición al hacer scroll */
+.home .revelar{opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
+.home .revelar.visible{opacity:1; transform:none;}
+
+/* el fondo fijo falla en celulares: se desactiva allí */
+@media (hover:none),(max-width:900px){
+  .home .hero,.home .panel{background-attachment:scroll;}
+}
+@media (max-width:700px){
+  .home .panel{min-height:auto;}
+  .home .panel::before,.home .panel.der::before{background:linear-gradient(180deg,rgba(6,18,14,.35),rgba(6,18,14,.85));}
+  .home .panel-inner,.home .panel.der .panel-inner{justify-content:stretch; padding:120px 16px 40px;}
+  .home .tarjeta{max-width:none;}
+  .home .hero h1{max-width:none;}
+  .home .bajar{display:none;}
+  .home .tags li{width:auto;}
+  .home .hero .lead,.home .intro p{padding:0;}
+  .home .eyebrow{font-size:.68rem; letter-spacing:.08em;}
+}
+@media (prefers-reduced-motion:reduce){
+  .home *{animation:none !important; transition:none !important;}
+  .home .revelar{opacity:1; transform:none;}
+}
+</style>
 </head>
- 
-<body>
+
+<body class="home menu-transparente">
 
 <div id="nav-menu"></div>
 
- <!--TERMINA EL WELLCOME + index-->
+<main>
 
-<div> <!--EMPIEZA EL CONTENIDO REGULAR DEL DOCUMENTO: HEADER, CONTENT, FOODER-->
+  <!-- VIDEO DE PORTADA: pantalla completa, en bucle, sin sonido -->
+  <section class="video-portada" aria-label="Florece con nosotros">
+    <video id="video-portada" autoplay muted loop playsinline preload="auto"
+           poster="home imgs/florece-poster.webp" aria-hidden="true"
+           data-hd="home imgs/florece-480.mp4" data-movil="home imgs/florece-360.mp4"></video>
+    <p class="lema">Florece<br>con nosotros</p>
+    <a class="bajar" href="#portada" aria-label="Ver más"></a>
+  </section>
 
-<div class="portada" style="background-image:url('home imgs/1.webp');background-attachment: fixed;width:100%;background-position: center;position:relative;">
-    <h1 id="coolbox" style="position:absolute; left:40px;"> Consultoría ISO 17025 y Validaciones Analíticas <br>
-    Farmacéutica, Ambiental, Alimentos <br> Auditorías </h1>
-        <a id="coolbox_red" href="consulting.html" style="position:absolute;bottom:10%; right:40px;color:white;text-decoration:none;"> CONOCE MÁS <a> 
-</div>
+  <!-- PORTADA PRINCIPAL -->
+  <section class="hero" id="portada" style="background-image:url('home imgs/1.webp');">
+    <div class="hero-inner">
+      <span class="eyebrow revelar">BOAchem · Beauty Of Analytics &amp; Chemistry</span>
+      <h1 class="revelar">Análisis de <span>laboratorio</span> Farmaceutica, Ambiental, Alimentos</h1>
+      <p class="lead revelar">Auditorias Internas ISO/IEC 17025. Validación de métodos. Calidad y Quimiometría.</p>
+      <ul class="tags revelar">
+        <li>Cromatografía</li>
+        <li> ICP-MS, ICP-OES, AA </li>
+        <li> Fisicoquímicos </li>
+        <li> FT-IR </li>
+        <li> Capacitaciones </li> <li> INVIMA </li> <li> IDEAM </li> <li> ONAC </li>
+      </ul>
+      <div class="acciones revelar">
+        <a class="btn btn-primario" href="consulting.html">Conoce más
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-vidrio" href="contacme.html">Contáctanos</a>
+      </div>
+    </div>
+    <a class="bajar" href="#servicios" aria-label="Ver servicios"></a>
+  </section>
 
-<div class="portada" style="background-image:url('home imgs/2.webp');background-attachment: fixed;width:100%;background-position: center;position:relative;">
-        <h4 id="coolbox" style="position:absolute; left:40px"> Productos Naturales <br> Aceites Esenciales <br> Hidrolatos </h4>
-        <a id="coolbox_red" href="products.html" style="position:absolute;bottom:10%; right:40px;color:white;text-decoration:none;z-index:1;"> CONOCE MÁS <a>
-</div>
+  <!-- INTRO -->
+  <section class="intro" id="servicios">
+    <span class="eyebrow revelar"> Ciencia y calidad para compartir los tesoros de la naturaleza. </span>
+    <h2 class="revelar">No hay nada más natural que la química.</h2>
+    <p class="revelar">  Procesos de extracción responsables, productos naturales y garantía analítica. </p>
+  </section>
 
-<div class="portada" style="background-image:url('home imgs/3.webp');background-attachment: fixed;100%;width:100%;background-position: center;position:relative;">
-    <h4 id="coolbox" style="position:absolute; left:40px"> Servicio de hidrodestilación, Fermentación </h4>
-    <a id="coolbox_red" href="hidro.html" style="position:absolute;bottom:10%; right:40px;color:white;text-decoration:none;z-index:1;"> CONOCE MÁS <a>
-</div>
+  <!-- SERVICIOS -->
+  <section class="panel" style="background-image:url('home imgs/2.webp');">
+    <div class="panel-inner">
+      <div class="tarjeta revelar">
+        <span class="num">01 — PRODUCTOS</span>
+        <h2>Productos Naturales</h2>
+        <p>Aceites esenciales, hidrolatos y extractos con certificado de análisis (COA).</p>
+        <a class="btn btn-primario" href="products.html">Conoce más
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
 
-<div class="portada" style="background-image:url('home imgs/4.webp');background-attachment: fixed;width:100%;background-position: center;position:relative;">
-    <h4 id="coolbox" style="position:absolute;left:40px"> Automatización y programación: <br> Macros VBA, EXCEL, python </h4>
-    <a id="coolbox_red" href="python.html" style="position:absolute;bottom:10%; right:40px;color:white;text-decoration:none;z-index:1;"> CONOCE MÁS <a>
-</div>
+  <section class="panel der" style="background-image:url('home imgs/3.webp');">
+    <div class="panel-inner">
+      <div class="tarjeta revelar">
+        <span class="num">02 — PROCESOS</span>
+        <h2>Hidrodestilación y Fermentación</h2>
+        <p>Servicio de hidrodestilación y fermentación para tu materia prima.</p>
+        <a class="btn btn-primario" href="hidro.html">Conoce más
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
 
-<div class="portada" style="background-image:url('home imgs/5.webp');background-attachment: fixed;width:100%;background-position: center;position:relative;">
-    <h4 id="coolbox" style="position:absolute; left:40px"> Geoestadística <br> Mapas de contorno, Exploración, Plumas de contaminación </h4>
-    <a id="coolbox_red" href="geo.html" style="position:absolute;bottom:10%; right:40px;color:white;text-decoration:none;z-index:1;"> CONOCE MÁS <a>
-</div>
+  <section class="panel" style="background-image:url('home imgs/4.webp');">
+    <div class="panel-inner">
+      <div class="tarjeta revelar">
+        <span class="num">03 — DIGITAL</span>
+        <h2>Automatización y programación</h2>
+        <p>Macros VBA, Excel y Python para ahorrar horas de trabajo manual.</p>
+        <a class="btn btn-primario" href="python.html">Conoce más
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel der" style="background-image:url('home imgs/5.webp');">
+    <div class="panel-inner">
+      <div class="tarjeta revelar">
+        <span class="num">04 — DATOS</span>
+        <h2>Geoestadística</h2>
+        <p>Mapas de contorno, exploración y plumas de contaminación.</p>
+        <a class="btn btn-primario" href="geo.html">Conoce más
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+</main>
 
 <div id="end-info"></div>
 
-</div> 
-
-<script>
-  fetch('/menu.html')
-    .then(response => response.text())
-    .then(data => {
-      document.getElementById('nav-menu').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+<script src="menu.js"></script>
 <script>
   fetch('/end-info.html')
     .then(response => response.text())
-    .then(data => {
-      document.getElementById('end-info').innerHTML = data;
-    })
-    .catch(error => console.error('Error loading the menu:', error));
-</script>
+    .then(data => { document.getElementById('end-info').innerHTML = data; })
+    .catch(error => console.error('Error loading the footer:', error));
 
+  /* Video de portada: versión liviana en celulares o con ahorro de datos */
+  (function () {
+    var v = document.getElementById('video-portada');
+    if (!v) return;
+    var c = navigator.connection || {};
+    var liviano = window.matchMedia('(max-width: 768px)').matches || c.saveData ||
+                  /(^|-)2g$/.test(c.effectiveType || '');
+    v.src = liviano ? v.dataset.movil : v.dataset.hd;
+    // quien pidió menos movimiento en su sistema ve solo la imagen fija
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  })();
+
+  /* Animación de aparición */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.revelar').forEach((el, i) => {
+      el.style.transitionDelay = (el.closest('.hero') ? i * 90 : 0) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.revelar').forEach(el => el.classList.add('visible'));
+  }
+</script>
 
 </body>
 </html>
