@@ -121,6 +121,8 @@ body.menu-transparente #nav-menu:not(.scrolled) img.logo{height:calc(var(--menu-
 /* ---------- 6. MÓVIL / TABLET ---------- */
 #nav-menu .show-menu{display:none;}
 
+#nav-menu .tienda-movil{display:none;}
+
 @media (max-width:1180px){
   #nav-menu .menu-logo{display:none;}
   #nav-menu .show-menu{
@@ -133,6 +135,21 @@ body.menu-transparente #nav-menu:not(.scrolled) img.logo{height:calc(var(--menu-
     height:42px; width:42px; padding:10px; border-radius:12px;
     filter:invert(1); background:rgba(0,0,0,.08); border:1px solid rgba(0,0,0,.25);
   }
+
+    /* Tienda + hamburguesa juntos a la derecha */
+  #nav-menu .menu-acciones{display:flex; align-items:center; gap:10px;}
+  #nav-menu .show-menu a.tienda-movil{
+    display:inline-flex; align-items:center;
+    height:42px; padding:0 18px; border-radius:999px;
+    background:var(--menu-rojo); color:#fff;
+    font-size:.9rem; font-weight:700; white-space:nowrap;
+    box-shadow:0 6px 20px rgba(225,29,46,.35);
+  }
+  #nav-menu .show-menu a.tienda-movil:active{background:#ff2e40;}
+
+  /* la Tienda del panel ya no hace falta en móvil */
+  #nav-menu #menu > li.nav-cta{display:none;}
+   
   #nav-menu #menu{
     display:none; position:fixed; top:calc(var(--alto-menu) + 4px); left:12px; right:12px;
     max-height:calc(100vh - var(--alto-menu) - 20px);
