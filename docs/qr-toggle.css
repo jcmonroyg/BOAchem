@@ -1,0 +1,62 @@
+/* QR toggle — shared styles. Link this file in every page that uses the QR switch. */
+
+.qr-wrap {
+  text-align: center;
+}
+
+/* On/off slider */
+.qr-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 16px sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+.qr-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.qr-track {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  background: #ccc;
+  border-radius: 26px;
+  transition: background 0.2s;
+}
+.qr-track::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+.qr-switch input:checked + .qr-track {
+  background: #2e7d32;
+}
+.qr-switch input:checked + .qr-track::before {
+  transform: translateX(24px);
+}
+.qr-switch input:focus-visible + .qr-track {
+  outline: 2px solid #1565c0;
+  outline-offset: 2px;
+}
+
+/* Image */
+.qr-img {
+  display: none;          /* hidden until the switch is turned on */
+  height: 50vh;           /* 50% of the window height */
+  width: auto;
+  margin: 12px auto 0;
+}
+.qr-img.show {
+  display: block;
+}
