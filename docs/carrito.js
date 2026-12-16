@@ -9,7 +9,7 @@
   'use strict';
 
   const CFG = Object.assign({
-    catalogoUrl: 'productos.json',
+    catalogoUrl: 'https://boachem.com/productos.json',
     workerUrl: 'https://simpledream.boachem-colombia.workers.dev',
     urlGracias: new URL('gracias.html', location.href).href,
     urlTerminos: 'terminos.html',
