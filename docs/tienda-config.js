@@ -1,7 +1,7 @@
 // Configuración de la tienda. Carga este archivo ANTES de carrito.js.
 window.TIENDA_CONFIG = {
   // Catálogo con productos, precios y costo de envío.
-  catalogoUrl: 'productos.json',
+  catalogoUrl: 'https://boachem.com/productos.json',
 
   // Imagen del botón flotante del carrito (la misma que usa products.html).
   iconoCarrito: 'icono-carrito.svg',
