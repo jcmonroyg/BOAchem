@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Analizar caras | BOAchem</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  html, body { height:auto; }
+  body { margin:0; background:#fff; font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+
+  /* Pantalla completa debajo del menú; el footer aparece al hacer scroll */
+  .pantalla {
+    height:calc(100vh - var(--alto-menu));
+    height:calc(100svh - var(--alto-menu));
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    padding:14px; box-sizing:border-box;
+  }
+  @media (max-width:760px) { .pantalla { grid-template-columns:1fr; grid-template-rows:1fr 1fr; gap:10px; padding:10px; } }
+
+  .panel { position:relative; min-height:0; border-radius:22px; overflow:hidden; }
+
+  /* ---------------- Izquierda: cámara + barras ---------------- */
+  .camara { background:#0b1f18; }
+  .camara video, .camara canvas {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    transform:scaleX(-1);                 /* efecto espejo */
+  }
+  .estado {
+    position:absolute; left:14px; bottom:12px; right:14px;
+    color:#fff; font-size:.85rem; font-weight:600; line-height:1.4;
+    text-shadow:0 1px 6px rgba(0,0,0,.7);
+  }
+  .estado small { display:block; font-weight:400; opacity:.85; }
+  .flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; }
+  .flash.on { animation:flash .6s ease-out; }
+  @keyframes flash { from { opacity:.9; } to { opacity:0; } }
+
+  .barras {
+    position:absolute; left:12px; top:12px;
+    width:min(340px, calc(100% - 24px));
+    display:flex; flex-direction:column; gap:9px;
+    padding:14px 16px; border-radius:18px; box-sizing:border-box;
+    background:rgba(6,18,14,.62);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    color:#fff;
+  }
+  .barra { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:3px 10px; font-size:1.05rem; }
+  .barra .nombre { font-weight:700; white-space:nowrap; }
+  .barra .valor  { justify-self:end; font-weight:800; font-variant-numeric:tabular-nums; }
+  .barra .pista  { grid-column:1 / -1; height:12px; border-radius:99px; background:rgba(255,255,255,.16); overflow:hidden; }
+  .barra .relleno { height:100%; width:0; border-radius:99px; background:var(--color); transition:width .12s linear; }
+  .barra .nombre::before { content:""; display:inline-block; width:.6em; height:.6em; border-radius:50%; background:var(--color); margin-right:.45em; vertical-align:.05em; }
+  .barra.activa .valor { color:var(--color); }
+  @media (max-width:760px) { .barras { width:min(250px, calc(100% - 20px)); left:10px; top:10px; padding:10px 12px; gap:5px; } .barra { font-size:.82rem; } .barra .pista { height:8px; } }
+
+  /* ---------------- Derecha: vaso + botón + frase ---------------- */
+  .vaso { background:#fff; border:1px solid #e5e7e6; }
+  .vaso canvas { position:absolute; inset:0; width:100%; height:100%; }
+
+  .btn-foto {
+    position:absolute; left:50%; top:44%; transform:translate(-50%,-50%);
+    z-index:2; white-space:nowrap;
+    font:inherit; font-weight:800; font-size:clamp(1rem, 2.2vw, 1.25rem);
+    background:#e11d2e; color:#fff; border:2px solid #e11d2e; border-radius:999px;
+    padding:.9em 1.6em; cursor:pointer;
+    box-shadow:0 10px 28px rgba(225,29,46,.4);
+    transition:top .8s cubic-bezier(.22,.8,.24,1), transform .8s cubic-bezier(.22,.8,.24,1),
+               background .25s, color .25s, box-shadow .25s, opacity .25s;
+  }
+  @media (max-width:760px) { .btn-foto { font-size:.95rem; padding:.7em 1.3em; } .resultado { padding:8px 12px; bottom:10px; left:10px; right:10px; } }
+  .btn-foto:hover { background:#b5121f; border-color:#b5121f; }
+  .btn-foto:disabled { opacity:.55; cursor:default; }
+  .btn-foto.arriba { top:14px; transform:translate(-50%,0); background:#fff; color:#000; border-color:#000; box-shadow:0 6px 18px rgba(0,0,0,.12); }
+  .btn-foto.arriba:hover { background:#000; color:#fff; }
+
+  .resultado {
+    position:absolute; left:14px; right:14px; bottom:14px; z-index:2;
+    text-align:center; padding:12px 16px; border-radius:16px;
+    background:#fff; box-shadow:0 8px 30px rgba(0,0,0,.08); border:1px solid #eef0ef;
+    opacity:0; transform:translateY(14px); pointer-events:none;
+    transition:opacity .5s ease .5s, transform .5s ease .5s;
+  }
+  .resultado.visible { opacity:1; transform:none; }
+  .resultado.visible { transition-delay:.9s; }
+  .resultado .pct { font-weight:800; font-size:clamp(1.5rem, 3.4vw, 2.3rem); line-height:1; color:#e11d2e; }
+  .resultado .pct small { font-size:.42em; color:#7b7b7f; font-weight:600; letter-spacing:.06em; margin-left:.3em; }
+  .resultado .frase { min-height:2.7em; margin:.35em 0 0; font-weight:600; font-size:clamp(.88rem, 1.6vw, 1.05rem); line-height:1.35; color:#111; }
+  #fuente { display:none; }
+
+  /* "Nombre invita ♥": letras recortadas que dejan ver el video (mismo truco del saludo) */
+  .invita { margin-top:.25em; display:flex; justify-content:center; align-items:center; gap:.25em;
+            font-weight:800; font-size:clamp(1.7rem, 4.2vw, 3rem); line-height:1.05; letter-spacing:-.02em; }
+  .invita[hidden] { display:none; }
+  .invita .ko { position:relative; display:inline-block; isolation:isolate; overflow:hidden; }
+  .invita .ko video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .invita .tapa { position:relative; display:block; background:#fff; color:#000; mix-blend-mode:screen; padding:0 .05em; }
+  .invita .corazon { color:#000; }
+
+  /* ---- Footer con el mismo estilo de la portada (index.html) ---- */
+  #end-info { font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  #end-info p { line-height:1.6; }
+  #end-info > div { background:#06120e; }
+  #end-info > div > div { background:transparent !important; color:rgba(255,255,255,.7) !important; padding:28px 20px !important; }
+  #end-info > div > div:first-child { border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14); color:#3ecf8e !important; font-weight:600; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+
+<div id="nav-menu"></div>
+
+<main class="pantalla">
+  <section class="panel camara">
+    <video id="webcam" autoplay muted playsinline></video>
+    <div class="flash" id="flash"></div>
+    <div class="estado" id="estado">Cargando el analizador de caras…</div>
+    <div class="barras" id="barras" aria-live="off"></div>
+  </section>
+
+  <section class="panel vaso">
+    <canvas id="lienzo-vaso" aria-label="Vaso de shot que se llena según tu expresión"></canvas>
+    <button type="button" class="btn-foto" id="btn-foto" disabled>Esperando la cámara…</button>
+    <div class="resultado" id="resultado" aria-live="polite">
+      <div class="pct"><span id="porcentaje">0%</span><small>DEL SHOT</small></div>
+      <p class="frase" id="frase"></p>
+      <div class="invita" id="invita" hidden>
+        <span class="ko"><video src="MAKE_ME/make_me.mp4" autoplay muted loop playsinline></video><span class="tapa" id="invita-texto"></span></span><span class="corazon">&#9829;&#65038;</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- el video del saludo, se dibuja chiquito dentro del vaso -->
+<video id="fuente" src="MAKE_ME/make_me.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+<div id="end-info"></div>
+
+<script src="menu.js"></script>
+<script>
+  fetch('/end-info.html', { cache: 'no-cache' })
+    .then(response => response.text())
+    .then(data => { document.getElementById('end-info').innerHTML = data; })
+    .catch(error => console.error('Error loading the footer:', error));
+</script>
+
+<script type="module">
+// MediaPipe se carga aparte (import dinámico): si falla, el vaso sigue funcionando
+const MEDIAPIPE = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+let FaceLandmarker, FilesetResolver, DrawingUtils;
+
+/* =====================================================================
+   1. LAS 6 BARRAS — cómo se calcula cada una a partir de las 52
+      expresiones de MediaPipe (valores de 0 a 1). "ganancia" compensa
+      que algunas expresiones casi nunca llegan a 1.
+   ===================================================================== */
+const METRICAS = [
+  { id:'sonrisa', nombre:'Sonrisa',      color:'#facc15', calc: e => (e.mouthSmileLeft + e.mouthSmileRight) / 2,                          ganancia:1.15 },
+  // boca abajo: MediaPipe da valores muy bajos para "frown", así que se amplifica bastante
+  // y se ayuda con el labio inferior estirado hacia abajo y la barbilla arrugada
+  { id:'triste',  nombre:'Boca abajo',   color:'#3b82f6', calc: e => Math.max((e.mouthFrownLeft + e.mouthFrownRight) / 2,
+                                                                               ((e.mouthLowerDownLeft + e.mouthLowerDownRight) / 2) * 0.5 + e.mouthShrugLower * 0.2 - (e.jawOpen || 0) * 0.3),
+                                                                                                                                       ganancia:5.0  },
+  { id:'beso',    nombre:'Labios beso',  color:'#ec4899', calc: e => Math.max(e.mouthPucker, e.mouthFunnel * 0.9),                        ganancia:1.15 },
+  { id:'abierta', nombre:'Boca abierta', color:'#f97316', calc: e => e.jawOpen,                                                           ganancia:1.45 },
+  { id:'cejas',   nombre:'Cejas arriba', color:'#a855f7', calc: e => Math.max(e.browInnerUp, (e.browOuterUpLeft + e.browOuterUpRight) / 2), ganancia:1.15 },
+  { id:'guino',   nombre:'Guiño',        color:'#22c55e', calc: e => Math.abs(e.eyeBlinkLeft - e.eyeBlinkRight),                          ganancia:1.3  },
+];
+const UMBRAL = 0.35;   // desde aquí una expresión cuenta como "activa"
+
+/* =====================================================================
+   2. REGLAS Y FRASES
+   - Cada expresión activa propone un nivel del vaso.
+   - Si hay varias, el nivel es el promedio ponderado por su fuerza,
+     salvo que formen un COMBO (que tiene nivel y frase propios).
+   - La frase principal sale de la expresión más fuerte (o del combo) y
+     se le agrega un remate de la segunda expresión más fuerte.
+   ===================================================================== */
+const REGLAS = {
+  beso: { nivel:0.5, frases:[
+      "Ya estás dando besos al aire, vas bien 💋",
+      "MUAH! Belleza tropical, medio shot, ni más ni menos.",
+      "Tanto beso al aire… beseme esta más bien" ],
+    remate:"Besitos al vasito 💋" },
+  abierta: { nivel:1, frases:[
+      "Mmmm la boca está súper abierta ¡fondo blanco, hpts! 🥃",
+      "Te cabe el vaso entero, de una.",
+      "Porque tienes la boca tan abiertaaaaaa?" ],
+    remate:"La boca abierta pide más 😮" },
+  sonrisa: { nivel:0.1, frases:[
+      "Adoro tu sonrisa,maravillos@ maravillos@ 😊",
+      "Con esa sonrisa de LOC@ no necesitas tanto trago, solo un sorbito.",
+      "Cuenteme el chisteeeee" ],
+    remate:"Nunca nunca nunca dejes de sonreir 😊" },
+  cejas: { nivel:0.5, frases:[
+      "¿Por qué las cejas tan arriba? ¿Qué te sorprende tanto? Tome por loca 🤨",
+      "Medio shot pa' que se te pase el susto o lo sorprendido.",
+      "Esa cara de \"no puede ser\", PUES SI PUEDE SER: TOMESE la mitad del vaso." ],
+    remate:"Detecto las cejas muy arriba, no se que significa eso, tome por loca… 🤨" },
+  triste: { nivel:0.05, frases:[
+      "Si estás triste no deberías tomar tanto, apenas una gotica 🥺",
+      "Esa boquita pa' abajo… mejor un abrazo que un trago.",
+      "Nada de ahogar las penas: un sorbito y a bailar." ],
+    remate:"Pero te veo medio triste, ojo 🥺" },
+  guino: { nivel:0.66, frases:[
+      "Ooooh guiño guiño 😉",
+      "Guiño? Soy muy malo captando indirectas, dos tercios del vaso por tibi@",
+      "Guiño detectado, coqueteo confirmado, vaso casi lleno 😉" ],
+    remate:"El guiño no pasó desapercibido 😉" },
+};
+const NEUTRAL = { nivel:0.33, frases:[
+  "Cara de póker… nadie sabe qué piensas, un tercio por si acaso 😐",
+  "Tan seriecit@… suelte ese culooooo",
+  "Mmmm un tercio del vaso y vemos qué pasa, empiece a soltar el culo" ] };
+const COMBOS = [
+  { de:["abierta", "cejas"], nivel:1, frases:["Esa sorpresa se celebra con fondo blancoooo PERROS SARNOSOS 🤯"] },
+  { de:["sonrisa", "abierta"], nivel:0.9, frases:["Cuentese un chiste, que es lo que da tanta sonrisa?!! 😂"] },
+  { de:["beso", "guino"], nivel:0.8, frases:["Mmm beso y guiño ¿a quién estás conquistando? Casi lleno 😘"] },
+  { de:["sonrisa", "guino"], nivel:0.75, frases:["Peligros@ 😏"] },
+  { de:["triste", "cejas"], nivel:0.15, frases:["Triste?… un traguito y me cuentas qué pasó 🫂"] },
+];
+const SIN_CARA = { nivel:1, frase:"No vi ninguna cara… ¿te escondiste? Tome por LOCA 🙈" };
+
+const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+
+function evaluar(m) {   // m = { sonrisa:0..1, triste:..., ... }
+  const activas = Object.keys(REGLAS).filter(k => m[k] >= UMBRAL).sort((a, b) => m[b] - m[a]);
+  if (!activas.length) return { nivel: NEUTRAL.nivel, frase: azar(NEUTRAL.frases) };
+
+  // ¿hay combo? gana el que tenga su expresión más débil más fuerte
+  const combo = COMBOS.filter(c => c.de.every(k => activas.includes(k)))
+                      .sort((a, b) => Math.min(...b.de.map(k => m[k])) - Math.min(...a.de.map(k => m[k])))[0];
+  if (combo) {
+    const sobra = activas.find(k => !combo.de.includes(k));
+    return { nivel: combo.nivel, frase: azar(combo.frases) + (sobra ? ' ' + REGLAS[sobra].remate : '') };
+  }
+  const peso = activas.reduce((s, k) => s + m[k], 0);
+  const nivel = activas.reduce((s, k) => s + REGLAS[k].nivel * m[k], 0) / peso;
+  let frase = azar(REGLAS[activas[0]].frases);
+  if (activas[1]) frase += ' ' + REGLAS[activas[1]].remate;
+  return { nivel, frase };
+}
+
+/* ---------------------- estado compartido ---------------------- */
+const params = new URLSearchParams(location.search);
+const nivelForzado = params.has('nivel') ? parseFloat(params.get('nivel')) : null; // prueba: ?nivel=0.7
+const clamp01 = v => Math.max(0, Math.min(1, isFinite(v) ? v : 0));
+let nivelObjetivo = 0, nivelActual = 0;
+let modo = 'cargando';                    // 'cargando' | 'vivo' | 'foto'
+let ultimas = null;                       // métricas del último cuadro con cara
+
+const estado  = document.getElementById('estado');
+const webcam  = document.getElementById('webcam');
+const btnFoto = document.getElementById('btn-foto');
+const resultado = document.getElementById('resultado');
+const txtFrase  = document.getElementById('frase');
+const txtPct    = document.getElementById('porcentaje');
+
+// nombre desde la URL (?nombre=Ana o ?name=Ana) -> "Ana invita ♥"
+const nombre = (params.get('nombre') || params.get('name') || '').trim().slice(0, 40);
+if (nombre) {
+  document.getElementById('invita-texto').textContent = nombre + ' invita';
+  document.getElementById('invita').hidden = false;
+}
+
+/* ---------------------- barras en pantalla ---------------------- */
+const cajaBarras = document.getElementById('barras');
+const ui = {};
+const suave = {};
+METRICAS.forEach(mt => {
+  const d = document.createElement('div');
+  d.className = 'barra';
+  d.style.setProperty('--color', mt.color);
+  d.innerHTML = '<span class="nombre"></span><span class="valor">0%</span><div class="pista"><div class="relleno"></div></div>';
+  d.querySelector('.nombre').textContent = mt.nombre;
+  cajaBarras.appendChild(d);
+  ui[mt.id] = { caja:d, valor:d.querySelector('.valor'), relleno:d.querySelector('.relleno') };
+  suave[mt.id] = 0;
+});
+function pintarBarras(m, suavizar) {
+  METRICAS.forEach(mt => {
+    const v = m ? m[mt.id] : 0;
+    suave[mt.id] = suavizar ? suave[mt.id] + (v - suave[mt.id]) * 0.35 : v;
+    const pct = Math.round(suave[mt.id] * 100);
+    ui[mt.id].relleno.style.width = pct + '%';
+    ui[mt.id].valor.textContent = pct + '%';
+    ui[mt.id].caja.classList.toggle('activa', suave[mt.id] >= UMBRAL);
+  });
+}
+
+/* ======================= 3. CÁMARA + MEDIAPIPE ======================= */
+let landmarker = null, ultimoTiempo = -1;
+
+async function cargarModelo() {
+  ({ FaceLandmarker, FilesetResolver, DrawingUtils } = await import(MEDIAPIPE + "/vision_bundle.mjs"));
+  const archivos = await FilesetResolver.forVisionTasks(MEDIAPIPE + "/wasm");
+  const opciones = delegate => ({
+    baseOptions: {
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      delegate
+    },
+    outputFaceBlendshapes: true,
+    runningMode: "VIDEO",
+    numFaces: 1
+  });
+  try { landmarker = await FaceLandmarker.createFromOptions(archivos, opciones("GPU")); }
+  catch (e) { landmarker = await FaceLandmarker.createFromOptions(archivos, opciones("CPU")); }   // equipos sin GPU
+}
+
+async function encenderCamara() {
+  estado.textContent = 'Pidiendo permiso para usar la cámara…';
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    webcam.srcObject = stream;
+    await webcam.play();
+    pasarAVivo();
+    requestAnimationFrame(analizar);
+  } catch (err) {
+    console.error(err);
+    estado.innerHTML = 'No se pudo usar la cámara.<small>Revisa el permiso del navegador y recarga la página.</small>';
+    btnFoto.textContent = 'Sin cámara 🙈';
+  }
+}
+
+function analizar() {
+  if (modo === 'vivo' && landmarker && webcam.readyState >= 2 && webcam.currentTime !== ultimoTiempo) {
+    ultimoTiempo = webcam.currentTime;
+    const r = landmarker.detectForVideo(webcam, performance.now());
+
+    if (r.faceLandmarks && r.faceLandmarks.length) {
+      const e = {};
+      (r.faceBlendshapes[0]?.categories || []).forEach(c => { e[c.categoryName] = c.score; });
+      const m = {};
+      METRICAS.forEach(mt => { m[mt.id] = clamp01((mt.calc(e) || 0) * mt.ganancia); });
+      ultimas = m;
+      pintarBarras(m, true);
+      estado.textContent = 'Cara detectada 😎 Haz tu mejor gesto';
+    } else {
+      ultimas = null;
+      pintarBarras(null, true);
+      estado.textContent = 'No veo ninguna cara… acércate 👀';
+    }
+  }
+  requestAnimationFrame(analizar);
+}
+
+/* ---------------------- el botón: foto / otra cara ---------------------- */
+function pasarAVivo() {
+  modo = 'vivo';
+  if (webcam.paused) webcam.play().catch(() => {});
+  nivelObjetivo = 0;                                   // el vaso se vacía y espera
+  resultado.classList.remove('visible');
+  btnFoto.classList.remove('arriba');
+  btnFoto.disabled = false;
+  btnFoto.textContent = 'Tomar foto y calcular 📸';
+}
+function tomarFoto() {
+  modo = 'foto';
+  webcam.pause();                                      // la imagen y la malla quedan quietas
+  const f = document.getElementById('flash');
+  f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+
+  const r = ultimas ? evaluar(ultimas) : { nivel: SIN_CARA.nivel, frase: SIN_CARA.frase };
+  if (ultimas) pintarBarras(ultimas, false);           // barras exactas de la foto
+  estado.textContent = 'Foto tomada 📸';
+  nivelObjetivo = clamp01(r.nivel);
+  txtPct.textContent = Math.round(nivelObjetivo * 100) + '%';
+  txtFrase.textContent = r.frase;
+  resultado.classList.add('visible');
+  btnFoto.classList.add('arriba');
+  btnFoto.textContent = 'Calcular otra cara 🔄';
+}
+btnFoto.addEventListener('click', () => {
+  if (modo === 'vivo') tomarFoto();
+  else if (modo === 'foto') pasarAVivo();
+});
+
+/* ============================ 4. EL VASO ============================ */
+const lienzo = document.getElementById('lienzo-vaso');
+const cv = lienzo.getContext('2d');
+const fuente = document.getElementById('fuente');
+
+function medirLienzo() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  lienzo.width  = Math.round(lienzo.clientWidth  * dpr);
+  lienzo.height = Math.round(lienzo.clientHeight * dpr);
+}
+new ResizeObserver(medirLienzo).observe(lienzo);
+
+// Forma del vaso de shot (más ancho arriba, base gruesa).
+// Deja espacio arriba para el botón y abajo para la frase.
+function geometria() {
+  const W = lienzo.width, H = lienzo.height;
+  const dpr = W / (lienzo.clientWidth || 1);
+  const zonaArriba = (14 + btnFoto.offsetHeight + 12) * dpr;          // debajo del botón cuando está arriba
+  const zonaAbajo  = H - (14 + resultado.offsetHeight + 14) * dpr;     // encima de la frase
+  const alto = Math.max(40, Math.min(zonaAbajo - zonaArriba, W * 0.9 / 0.72));
+  const cx = W / 2, arriba = zonaArriba + (zonaAbajo - zonaArriba - alto) / 2;
+  const g = {
+    cx, arriba, alto,
+    abajo: arriba + alto,
+    anchoArriba: alto * 0.36,
+    anchoAbajo:  alto * 0.27,
+    pared: alto * 0.035,
+    base:  alto * 0.17,
+    borde: alto * 0.025
+  };
+  g.mitadExterior = y => g.anchoArriba + (g.anchoAbajo - g.anchoArriba) * ((y - g.arriba) / g.alto);
+  g.yIntArriba = g.arriba + g.borde;
+  g.yIntAbajo  = g.abajo - g.base;
+  g.mitadInterior = y => g.mitadExterior(y) - g.pared;
+  return g;
+}
+
+function caminoInterior(g, nuevo = true) {
+  const a = g.yIntArriba, b = g.yIntAbajo, r = g.pared * 1.4;
+  if (nuevo) cv.beginPath();
+  cv.moveTo(g.cx - g.mitadInterior(a), a);
+  cv.lineTo(g.cx + g.mitadInterior(a), a);
+  cv.lineTo(g.cx + g.mitadInterior(b), b - r);
+  cv.quadraticCurveTo(g.cx + g.mitadInterior(b), b, g.cx + g.mitadInterior(b) - r, b);
+  cv.lineTo(g.cx - g.mitadInterior(b) + r, b);
+  cv.quadraticCurveTo(g.cx - g.mitadInterior(b), b, g.cx - g.mitadInterior(b), b - r);
+  cv.closePath();
+}
+function caminoExterior(g) {
+  const r = g.alto * 0.04;
+  cv.beginPath();
+  cv.moveTo(g.cx - g.anchoArriba, g.arriba);
+  cv.lineTo(g.cx + g.anchoArriba, g.arriba);
+  cv.lineTo(g.cx + g.anchoAbajo, g.abajo - r);
+  cv.quadraticCurveTo(g.cx + g.anchoAbajo, g.abajo, g.cx + g.anchoAbajo - r, g.abajo);
+  cv.lineTo(g.cx - g.anchoAbajo + r, g.abajo);
+  cv.quadraticCurveTo(g.cx - g.anchoAbajo, g.abajo, g.cx - g.anchoAbajo, g.abajo - r);
+  cv.closePath();
+}
+
+// línea de arriba del líquido: ola permanente
+function yOla(x, yNivel, t, g) {
+  const A = g.alto * 0.018;
+  const k = (Math.PI * 2) / (g.anchoArriba * 1.6);
+  return yNivel + A * Math.sin(x * k + t * 2.6) + A * 0.5 * Math.sin(x * k * 2.3 - t * 1.7);
+}
+
+function dibujarVaso(ms) {
+  const t = ms / 1000;
+  const W = lienzo.width, H = lienzo.height;
+  if (!W || !H) return requestAnimationFrame(dibujarVaso);
+
+  const meta = nivelForzado !== null ? clamp01(nivelForzado) : nivelObjetivo;
+  nivelActual += (meta - nivelActual) * 0.05;
+
+  const g = geometria();
+  cv.clearRect(0, 0, W, H);
+  cv.fillStyle = '#fff'; cv.fillRect(0, 0, W, H);
+
+  // sombra en la mesa
+  cv.fillStyle = 'rgba(0,0,0,.08)';
+  cv.beginPath(); cv.ellipse(g.cx, g.abajo + g.alto * 0.02, g.anchoAbajo * 1.15, g.alto * 0.03, 0, 0, Math.PI * 2); cv.fill();
+
+  // ---- el líquido: polígono transparente que deja ver el video ----
+  if (nivelActual > 0.003) {
+    const yNivel = g.yIntAbajo - nivelActual * (g.yIntAbajo - g.yIntArriba);
+    const izq = g.cx - g.anchoArriba, der = g.cx + g.anchoArriba;
+    cv.save();
+    caminoInterior(g); cv.clip();
+    cv.beginPath();
+    cv.moveTo(izq, yOla(izq, yNivel, t, g));
+    for (let x = izq; x <= der; x += 3) cv.lineTo(x, yOla(x, yNivel, t, g));
+    cv.lineTo(der, g.abajo); cv.lineTo(izq, g.abajo); cv.closePath();
+    cv.clip();
+    const cajaX = g.cx - g.mitadInterior(g.yIntArriba), cajaW = g.mitadInterior(g.yIntArriba) * 2;
+    const cajaY = g.yIntArriba, cajaH = g.yIntAbajo - g.yIntArriba;
+    if (fuente.readyState >= 2 && fuente.videoWidth) {
+      const esc = Math.max(cajaW / fuente.videoWidth, cajaH / fuente.videoHeight);
+      const vw = fuente.videoWidth * esc, vh = fuente.videoHeight * esc;
+      cv.drawImage(fuente, cajaX + (cajaW - vw) / 2, cajaY + (cajaH - vh) / 2, vw, vh);
+    } else {
+      cv.fillStyle = '#c2185b'; cv.fillRect(cajaX, cajaY, cajaW, cajaH);
+    }
+    cv.restore();
+
+    // brillo en la superficie (la ola)
+    cv.save();
+    caminoInterior(g); cv.clip();
+    cv.beginPath();
+    for (let x = izq; x <= der; x += 3) { const y = yOla(x, yNivel, t, g); x === izq ? cv.moveTo(x, y) : cv.lineTo(x, y); }
+    cv.strokeStyle = 'rgba(255,255,255,.85)'; cv.lineWidth = Math.max(1.5, g.alto * 0.008); cv.stroke();
+    cv.restore();
+  }
+
+  // ---- el vidrio: paredes y fondo grueso ----
+  cv.save();
+  caminoExterior(g);
+  caminoInterior(g, false);          // paredes = exterior menos interior
+  cv.fillStyle = 'rgba(170,190,185,.28)';
+  cv.fill('evenodd');
+  caminoExterior(g);
+  cv.strokeStyle = 'rgba(60,80,75,.55)'; cv.lineWidth = Math.max(1.5, g.alto * 0.008); cv.stroke();
+  caminoInterior(g);
+  cv.strokeStyle = 'rgba(60,80,75,.25)'; cv.lineWidth = Math.max(1, g.alto * 0.004); cv.stroke();
+  cv.beginPath(); cv.ellipse(g.cx, g.arriba, g.anchoArriba, g.alto * 0.025, 0, 0, Math.PI * 2);
+  cv.strokeStyle = 'rgba(60,80,75,.5)'; cv.lineWidth = Math.max(1.5, g.alto * 0.007); cv.stroke();
+  cv.lineCap = 'round';
+  cv.strokeStyle = 'rgba(255,255,255,.75)'; cv.lineWidth = g.alto * 0.022;
+  cv.beginPath();
+  cv.moveTo(g.cx - g.mitadExterior(g.arriba + g.alto * 0.12) + g.pared * 2.2, g.arriba + g.alto * 0.12);
+  cv.lineTo(g.cx - g.mitadExterior(g.abajo - g.base * 1.4) + g.pared * 2.2, g.abajo - g.base * 1.4);
+  cv.stroke();
+  cv.lineWidth = g.alto * 0.01;
+  cv.beginPath();
+  cv.moveTo(g.cx + g.mitadExterior(g.arriba + g.alto * 0.2) - g.pared * 2.4, g.arriba + g.alto * 0.2);
+  cv.lineTo(g.cx + g.mitadExterior(g.arriba + g.alto * 0.42) - g.pared * 2.4, g.arriba + g.alto * 0.42);
+  cv.stroke();
+  cv.restore();
+
+  requestAnimationFrame(dibujarVaso);
+}
+requestAnimationFrame(dibujarVaso);
+
+/* ============================ 5. ARRANQUE ============================ */
+pintarBarras(null, false);
+fuente.play().catch(() => {});
+document.addEventListener('pointerdown', () => fuente.play().catch(() => {}), { once: true });
+
+cargarModelo()
+  .then(encenderCamara)
+  .catch(err => {
+    console.error(err);
+    estado.innerHTML = 'No se pudo cargar el analizador de caras.<small>Revisa tu conexión a internet y recarga la página.</small>';
+    btnFoto.textContent = 'Analizador no disponible';
+  });
+
+</script>
+</body>
+</html>

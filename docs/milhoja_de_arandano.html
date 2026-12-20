@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¡Feliz Cumpleaños! | BOAchem</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  html, body { height:auto; }
+  body { margin:0; background:#fff; }   /* menu.css ya deja el espacio del menú con padding-top */
+
+  /* ---- Escenario: ocupa exactamente la pantalla debajo del menú.
+          El footer queda más abajo y se ve solo al hacer scroll. ---- */
+  .pantalla {
+    height:calc(100vh - var(--alto-menu));
+    height:calc(100svh - var(--alto-menu));
+    display:flex; flex-direction:column;
+  }
+  .escenario {
+    flex:1 1 auto; min-height:0;        /* se encoge cuando aparecen los botones */
+    position:relative; overflow:hidden;
+    isolation:isolate;              /* la mezcla solo ocurre aquí dentro */
+    background:#fff;
+  }
+  .escenario video {
+    position:absolute; inset:0;
+    width:100%; height:100%; object-fit:cover;
+  }
+  .capa {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    padding:2vmin 3vw; box-sizing:border-box;
+  }
+  /* Capa con mezcla: blanco tapa el video, negro lo deja ver (mix-blend-mode:screen).
+     Alterna sin parar entre:
+       blanco + letras negras  -> fondo blanco, video dentro de las letras
+       negro  + letras blancas -> video de fondo, letras blancas */
+  .cartulina {
+    background:#fff; color:#000;
+    mix-blend-mode:screen;
+    animation:alternar 10s ease-in-out 1.5s infinite;
+  }
+  @keyframes alternar {
+    0%, 40%   { background-color:#fff; color:#000; }
+    50%, 90%  { background-color:#000; color:#fff; }
+    100%      { background-color:#fff; color:#000; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cartulina { animation-duration:30s; } }
+
+  /* Capa de encima, sin mezcla: misma tipografía y posición, todo invisible menos el corazón negro */
+  .encima { pointer-events:none; color:transparent; }
+  .encima .corazon { color:#000; }
+  .cartulina .corazon { color:transparent; }   /* abajo solo reserva el espacio */
+
+  .mensaje {
+    margin:0; max-width:100%; max-height:100%;
+    font-family:'Plus Jakarta Sans', 'Arial Black', Arial, sans-serif;
+    font-weight:800; line-height:1.02; letter-spacing:-.02em;
+    text-align:center; white-space:pre-line;
+    overflow-wrap:normal; word-break:normal;
+  }
+  .mensaje .l { opacity:0; }
+  .mensaje .l.on { opacity:1; }
+
+  /* ---- Botones: empiezan con alto 0 y crecen suave al terminar el mensaje ---- */
+  .acciones {
+    flex:none; height:0; overflow:hidden;
+    display:flex; align-items:center; align-content:center; justify-content:center; flex-wrap:wrap;
+    gap:12px 18px; padding:0 16px; box-sizing:border-box;
+    background:#fff;
+    transition:height .9s cubic-bezier(.22,.8,.24,1);
+  }
+  .acciones.visible { height:clamp(110px, 24svh, 190px); }
+  .acciones button {
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif; font-weight:800;
+    font-size:clamp(1rem, 2.4vw, 1.35rem);
+    padding:.85em 1.6em; border-radius:999px; cursor:pointer;
+    opacity:0; transform:translateY(14px);
+    transition:opacity .5s ease .45s, transform .5s ease .45s, background .2s, color .2s;
+  }
+  .acciones.visible button { opacity:1; transform:none; }
+  .btn-repetir { background:#fff; color:#000; border:2px solid #000; }
+  .btn-repetir:hover { background:#000; color:#fff; }
+  .btn-analizar { background:#e11d2e; color:#fff; border:2px solid #e11d2e; box-shadow:0 8px 24px rgba(225,29,46,.35); }
+  .btn-analizar:hover { background:#b5121f; border-color:#b5121f; }
+  .btn-analizar .caras { margin-left:.4em; letter-spacing:.05em; }
+
+  /* ---- Footer con el mismo estilo de la portada (index.html) ---- */
+  #end-info { font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  #end-info p { line-height:1.6; }
+  #end-info > div { background:#06120e; }
+  #end-info > div > div { background:transparent !important; color:rgba(255,255,255,.7) !important; padding:28px 20px !important; }
+  #end-info > div > div:first-child { border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14); color:#3ecf8e !important; font-weight:600; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+
+<div id="nav-menu"></div>
+
+<div class="pantalla">
+<main class="escenario" aria-live="polite">
+  <video src="MAKE_ME/make_me.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <div class="capa cartulina"><p class="mensaje" id="mensaje"></p></div>
+  <div class="capa encima" aria-hidden="true"></div>
+</main>
+<div class="acciones" id="acciones" aria-hidden="true">
+  <button type="button" class="btn-repetir" id="btn-repetir">Repetir saludo</button>
+  <button type="button" class="btn-analizar" id="btn-analizar">Analizar caras <span class="caras" aria-hidden="true">👁️👄👁️</span></button>
+</div>
+</div>
+
+<div id="end-info"></div>
+
+<script src="menu.js"></script>
+<script>
+  fetch('/end-info.html', { cache: 'no-cache' })
+    .then(response => response.text())
+    .then(data => { document.getElementById('end-info').innerHTML = data; })
+    .catch(error => console.error('Error loading the footer:', error));
+</script>
+
+<script>
+(function () {
+  // ---- Nombre desde la URL: milhoja_de_arandano.html?nombre=Ana  (también acepta ?name=) ----
+  var p = new URLSearchParams(location.search);
+  var nombre = (p.get('nombre') || p.get('name') || '').trim().slice(0, 40);
+
+  var CORAZON = '\u2665\uFE0E';   // ♥ como texto (no emoji de color) para poder pintarlo negro
+  var texto =
+    '¡Feliz Cumpleaños' + (nombre ? ' ' + nombre : '') + '!\n\n' +
+    'Desde lo profundo de mi corazón, lleno de medusas últimamente\n\n' +
+    '¿Vamos a descualquierarnos?\n' +
+    'Esta app analiza la expresión de tu cara para decirte cuánto trago debes tragar ' + CORAZON;
+
+  var cont = document.getElementById('mensaje');
+  var caja = cont.parentElement;            // .cartulina
+  var piezas = [];                          // [{ch, span}]
+
+  // Se arma todo el texto de una vez (invisible) para que no se reacomode al escribir
+  var chars = Array.from(texto.replace('\uFE0E', ''));
+  chars.forEach(function (ch) {
+    if (ch === ' ' || ch === '\n') { cont.appendChild(document.createTextNode(ch)); piezas.push({ ch: ch }); return; }
+    var s = document.createElement('span');
+    s.className = 'l'; s.textContent = ch === '\u2665' ? CORAZON : ch;  // textContent: el nombre nunca se interpreta como HTML
+    if (ch === '\u2665') s.classList.add('corazon');
+    cont.appendChild(s); piezas.push({ ch: ch, span: s });
+  });
+
+  // Copia idéntica en la capa de encima (sin mezcla) para que el corazón salga negro de verdad
+  var copia = cont.cloneNode(true); copia.removeAttribute('id');
+  document.querySelector('.encima').appendChild(copia);
+  var spansCopia = copia.querySelectorAll('.l');
+  var k = 0;
+  piezas.forEach(function (pz) { if (pz.span) pz.copia = spansCopia[k++]; });
+
+  // ---- Letra lo más grande posible que quepa en el espacio libre ----
+  function ajustar() {
+    var cs = getComputedStyle(caja);
+    var altoMax = caja.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (caja.clientWidth <= 0 || altoMax <= 0) return;
+    var lo = 6, hi = 400;
+    while (hi - lo > 0.5) {
+      var mid = (lo + hi) / 2;
+      cont.style.fontSize = mid + 'px';
+      if (cont.scrollWidth <= cont.clientWidth + 1 && cont.scrollHeight <= altoMax + 1) lo = mid; else hi = mid;
+    }
+    cont.style.fontSize = copia.style.fontSize = lo + 'px';
+  }
+  ajustar();
+  if ('ResizeObserver' in window) new ResizeObserver(ajustar).observe(caja);
+  window.addEventListener('resize', ajustar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+
+  // ---- Aparece letra por letra ----
+  var i = 0, reloj = null;
+  var acciones = document.getElementById('acciones');
+  var sinMovimiento = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function escribir() {
+    if (i >= piezas.length) { reloj = setTimeout(mostrarBotones, 700); return; }
+    var pz = piezas[i++];
+    if (pz.span) { pz.span.classList.add('on'); pz.copia.classList.add('on'); }
+    var pausa = pz.ch === '\n' ? 350 : /[!?.,]/.test(pz.ch) ? 260 : 65;
+    reloj = setTimeout(escribir, sinMovimiento ? 0 : pausa);
+  }
+  // Al terminar: el mensaje baja de alto (la letra se achica sola) y aparecen los botones
+  function mostrarBotones() {
+    acciones.classList.add('visible');
+    acciones.setAttribute('aria-hidden', 'false');
+  }
+  function ocultarBotones() {
+    acciones.classList.remove('visible');
+    acciones.setAttribute('aria-hidden', 'true');
+  }
+  // Durante la transición de alto la letra se reajusta cuadro a cuadro
+  var animando = false;
+  function seguir() { ajustar(); if (animando) requestAnimationFrame(seguir); }
+  acciones.addEventListener('transitionstart', function (e) { if (e.target === acciones && !animando) { animando = true; seguir(); } });
+  acciones.addEventListener('transitionend', function (e) { if (e.target === acciones) { animando = false; ajustar(); } });
+
+  document.getElementById('btn-repetir').addEventListener('click', function () {
+    clearTimeout(reloj);
+    ocultarBotones();
+    piezas.forEach(function (pz) { if (pz.span) { pz.span.classList.remove('on'); pz.copia.classList.remove('on'); } });
+    i = 0;
+    reloj = setTimeout(escribir, 1000);   // espera a que el mensaje recupere su alto
+  });
+  document.getElementById('btn-analizar').addEventListener('click', function () {
+    location.href = 'dinozorro_desocupado.html' + (nombre ? '?nombre=' + encodeURIComponent(nombre) : '');
+  });
+
+  reloj = setTimeout(escribir, 600);
+
+  // algunos celulares bloquean el autoplay hasta tocar la pantalla
+  var v = document.querySelector('.escenario video');
+  var intentar = function () { v.play().catch(function () {}); };
+  intentar();
+  document.addEventListener('pointerdown', intentar, { once: true });
+})();
+</script>
+</body>
+</html>
