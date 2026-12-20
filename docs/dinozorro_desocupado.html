@@ -98,7 +98,7 @@
   .invita { margin-top:.25em; display:flex; justify-content:center; align-items:center; gap:.25em;
             font-weight:800; font-size:clamp(1.7rem, 4.2vw, 3rem); line-height:1.05; letter-spacing:-.02em; }
   .invita[hidden] { display:none; }
-  .invita .ko { position:relative; display:inline-block; isolation:isolate; overflow:hidden; }
+  .invita .ko { position:relative; display:inline-block; isolation:isolate; overflow:hidden; background:#061a4a linear-gradient(135deg,#061a4a 0%,#0a4fa8 45%,#19d3e6 70%,#061a4a 100%); }
   .invita .ko video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .invita .tapa { position:relative; display:block; background:#fff; color:#000; mix-blend-mode:screen; padding:0 .05em; }
   .invita .corazon { color:#000; }
@@ -130,14 +130,14 @@
       <div class="pct"><span id="porcentaje">0%</span><small>DEL SHOT</small></div>
       <p class="frase" id="frase"></p>
       <div class="invita" id="invita" hidden>
-        <span class="ko"><video src="MAKE_ME/make_me.mp4" autoplay muted loop playsinline></video><span class="tapa" id="invita-texto"></span></span><span class="corazon">&#9829;&#65038;</span>
+        <span class="ko"><video src="MAKE_ME/make_me.mp4" poster="MAKE_ME/make_me_poster.jpg" autoplay muted loop playsinline></video><span class="tapa" id="invita-texto"></span></span><span class="corazon">&#9829;&#65038;</span>
       </div>
     </div>
   </section>
 </main>
 
 <!-- el video del saludo, se dibuja chiquito dentro del vaso -->
-<video id="fuente" src="MAKE_ME/make_me.mp4" autoplay muted loop playsinline preload="auto"></video>
+<video id="fuente" src="MAKE_ME/make_me.mp4" poster="MAKE_ME/make_me_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
 
 <div id="end-info"></div>
 
@@ -384,6 +384,7 @@ btnFoto.addEventListener('click', () => {
 const lienzo = document.getElementById('lienzo-vaso');
 const cv = lienzo.getContext('2d');
 const fuente = document.getElementById('fuente');
+const portada = new Image(); portada.src = 'MAKE_ME/make_me_poster.jpg';   // se muestra mientras carga el video
 
 function medirLienzo() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -476,12 +477,16 @@ function dibujarVaso(ms) {
     cv.clip();
     const cajaX = g.cx - g.mitadInterior(g.yIntArriba), cajaW = g.mitadInterior(g.yIntArriba) * 2;
     const cajaY = g.yIntArriba, cajaH = g.yIntAbajo - g.yIntArriba;
-    if (fuente.readyState >= 2 && fuente.videoWidth) {
-      const esc = Math.max(cajaW / fuente.videoWidth, cajaH / fuente.videoHeight);
-      const vw = fuente.videoWidth * esc, vh = fuente.videoHeight * esc;
-      cv.drawImage(fuente, cajaX + (cajaW - vw) / 2, cajaY + (cajaH - vh) / 2, vw, vh);
+    const listo = fuente.readyState >= 2 && fuente.videoWidth;
+    const img = listo ? fuente : (portada.complete && portada.naturalWidth ? portada : null);
+    if (img) {
+      const iw = listo ? fuente.videoWidth : portada.naturalWidth, ih = listo ? fuente.videoHeight : portada.naturalHeight;
+      const esc = Math.max(cajaW / iw, cajaH / ih);
+      cv.drawImage(img, cajaX + (cajaW - iw * esc) / 2, cajaY + (cajaH - ih * esc) / 2, iw * esc, ih * esc);
     } else {
-      cv.fillStyle = '#c2185b'; cv.fillRect(cajaX, cajaY, cajaW, cajaH);
+      const grad = cv.createLinearGradient(cajaX, cajaY, cajaX + cajaW, cajaY + cajaH);
+      grad.addColorStop(0, '#061a4a'); grad.addColorStop(.5, '#0a4fa8'); grad.addColorStop(1, '#19d3e6');
+      cv.fillStyle = grad; cv.fillRect(cajaX, cajaY, cajaW, cajaH);
     }
     cv.restore();
 

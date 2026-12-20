@@ -26,7 +26,8 @@
     flex:1 1 auto; min-height:0;        /* se encoge cuando aparecen los botones */
     position:relative; overflow:hidden;
     isolation:isolate;              /* la mezcla solo ocurre aquí dentro */
-    background:#fff;
+    /* mientras carga el video, las letras muestran este degradado (no quedan invisibles) */
+    background:#061a4a linear-gradient(135deg,#061a4a 0%,#0a4fa8 45%,#19d3e6 70%,#061a4a 100%);
   }
   .escenario video {
     position:absolute; inset:0;
@@ -105,7 +106,7 @@
 
 <div class="pantalla">
 <main class="escenario" aria-live="polite">
-  <video src="MAKE_ME/make_me.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video src="MAKE_ME/make_me.mp4" poster="MAKE_ME/make_me_poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="capa cartulina"><p class="mensaje" id="mensaje"></p></div>
   <div class="capa encima" aria-hidden="true"></div>
 </main>
