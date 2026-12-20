@@ -22,7 +22,7 @@
     display:grid; grid-template-columns:1fr 1fr; gap:14px;
     padding:14px; box-sizing:border-box;
   }
-  @media (max-width:760px) { .pantalla { grid-template-columns:1fr; grid-template-rows:1fr 1fr; gap:10px; padding:10px; } }
+  @media (max-width:760px) { .pantalla { grid-template-columns:1fr; grid-template-rows:.72fr 1.28fr; gap:10px; padding:10px; } }
 
   .panel { position:relative; min-height:0; border-radius:22px; overflow:hidden; }
 
@@ -109,6 +109,11 @@
   #end-info > div { background:#06120e; }
   #end-info > div > div { background:transparent !important; color:rgba(255,255,255,.7) !important; padding:28px 20px !important; }
   #end-info > div > div:first-child { border-top:1px solid rgba(255,255,255,.14); border-bottom:1px solid rgba(255,255,255,.14); color:#3ecf8e !important; font-weight:600; letter-spacing:.04em; }
+  @media (max-width:760px) {
+    .resultado .pct { font-size:1.35rem; }
+    .resultado .frase { font-size:.8rem; min-height:0; line-height:1.3; }
+    .invita { font-size:1.45rem; }
+  }
 </style>
 </head>
 <body>
@@ -185,64 +190,251 @@ const REGLAS = {
   beso: { nivel:0.5, frases:[
       "Ya estás dando besos al aire, vas bien 💋",
       "MUAH! Belleza tropical, medio shot, ni más ni menos.",
-      "Tanto beso al aire… beseme esta más bien" ],
-    remate:"Besitos al vasito 💋" },
+      "Tanto beso al aire… beseme esta más bien",
+      "Beio beio, beio beio 💋 medio guaro pa' esa trompita.",
+      "Ay perro, esa boquita de pato pide medio shot.",
+      "Qué vaina con tanto besito: la mitad del vaso y siga coqueteando.",
+      "Trompita detectada: medio guaro y a repartir besos gratis 💋",
+      "Ese beso al aire vale más que mil lukitas: mitad del vaso.",
+      "Sapoperro, ¿a quién le tira besos? Medio shot por atrevid@.",
+      "Besito al vaso, besito al guaro, beio beio 💋" ],
+    remates:[ "Besitos al vasito 💋", "Y beio beio pa' esa trompita 💋", "Y esa boquita de pato también cuenta, perro.", "Más un besito pa'l guaro 💋" ] },
   abierta: { nivel:1, frases:[
       "Mmmm la boca está súper abierta ¡fondo blanco, hpts! 🥃",
       "Te cabe el vaso entero, de una.",
-      "Porque tienes la boca tan abiertaaaaaa?" ],
-    remate:"La boca abierta pide más 😮" },
+      "Porque tienes la boca tan abiertaaaaaa?",
+      "¡Catretripleshot, perro! Esa boca no se llena con poquito 🥃",
+      "Boca abierta, vaso lleno: fondo blanco y sin llorar.",
+      "Qué vaina, a usted le cabe la botella entera de guaro.",
+      "Abrió la boca como túnel de TransMilenio: ¡fondo blanco!",
+      "Esa bocota pide guaro hasta el borde, sapoperro 🥃",
+      "Con esa boca abierta ya va pa' guayabo de tres días. ¡Salud!",
+      "Ni pa' qué medirlo: vaso lleno y fondo blanco, perro." ],
+    remates:[ "La boca abierta pide más 😮", "Y con esa boca abierta, ni pa' qué medirlo 😮", "Y esa boca abierta pide guaro, perro.", "Y abra más, que viene el catretripleshot 🥃" ] },
   sonrisa: { nivel:0.1, frases:[
-      "Adoro tu sonrisa,maravillos@ maravillos@ 😊",
+      "Adoro tu sonrisa, maravillos@ maravillos@ 😊",
       "Con esa sonrisa de LOC@ no necesitas tanto trago, solo un sorbito.",
-      "Cuenteme el chisteeeee" ],
-    remate:"Nunca nunca nunca dejes de sonreir 😊" },
+      "Cuenteme el chisteeeee",
+      "Esa sonrisa vale más que todas las lukitas del mundo: un sorbito nomás 😊",
+      "Sonrisa de millón de dólares, money money: un traguito suave.",
+      "Qué vaina tan bonita esa sonrisa, vamos despacito con el guaro.",
+      "Sonriendo así se le olvida hasta la tusa: un sorbito.",
+      "Con esa sonrisa ya está borrach@ de felicidad: un dedito de guaro.",
+      "Tan feliz que no necesita guaro, perro, solo un besito al vaso.",
+      "Sonrisa detectada: modo suavecito activado 😊" ],
+    remates:[ "Nunca nunca nunca dejes de sonreir 😊", "Menos mal esa sonrisa lo salva 😊", "Y esa sonrisita vale lukitas.", "Y sonría, que el guayabo es mañana 😊" ] },
   cejas: { nivel:0.5, frases:[
       "¿Por qué las cejas tan arriba? ¿Qué te sorprende tanto? Tome por loca 🤨",
       "Medio shot pa' que se te pase el susto o lo sorprendido.",
-      "Esa cara de \"no puede ser\", PUES SI PUEDE SER: TOMESE la mitad del vaso." ],
-    remate:"Detecto las cejas muy arriba, no se que significa eso, tome por loca… 🤨" },
+      "Esa cara de \"no puede ser\", PUES SI PUEDE SER: TOMESE la mitad del vaso.",
+      "¿Y esas cejas, perro? ¿Vio el precio del guaro? Medio shot.",
+      "Cejas pa' arriba como si hubiera visto las culebras del mes: mitad del vaso.",
+      "Qué vaina, ¿le dijeron que se acabó el guaro? Tranquil@, medio shot.",
+      "Cejas en modo \"¿mande?\": medio vaso pa' que entienda 🤨",
+      "Esa cara es de quien vio la cuenta de la rumba: medio shot.",
+      "Sapoperro, baje esas cejas y suba ese vaso a la mitad." ],
+    remates:[ "Detecto las cejas muy arriba, no se que significa eso, tome por loca… 🤨", "Y bájele a esas cejas, perro 🤨", "Y con esas cejas de \"¿qué vaina es esta?\"", "Y esas cejas también piden su traguito." ] },
   triste: { nivel:0.05, frases:[
       "Si estás triste no deberías tomar tanto, apenas una gotica 🥺",
       "Esa boquita pa' abajo… mejor un abrazo que un trago.",
-      "Nada de ahogar las penas: un sorbito y a bailar." ],
-    remate:"Pero te veo medio triste, ojo 🥺" },
+      "Nada de ahogar las penas: un sorbito y a bailar.",
+      "Esa cara es de tusa, perro… una gotica y a cantar despecho.",
+      "Qué vaina, ¿mucha tusa? Una gotica de guaro y un abrazo 🥺",
+      "Cara de guayabo sin haber tomado: apenas un sorbito.",
+      "Si son las culebras las que lo tienen así, una gotica y olvídese.",
+      "Boquita pa' abajo detectada: cero catretripleshot, solo un traguito.",
+      "Tranquil@, que la tusa se cura bailando, no tomando: una gotica." ],
+    remates:[ "Pero te veo medio triste, ojo 🥺", "Pero ojo con esa tusa 🥺", "Aunque esa carita triste baja el pedido.", "Y ánimo, que las culebras se pagan después." ] },
   guino: { nivel:0.66, frases:[
       "Ooooh guiño guiño 😉",
       "Guiño? Soy muy malo captando indirectas, dos tercios del vaso por tibi@",
-      "Guiño detectado, coqueteo confirmado, vaso casi lleno 😉" ],
-    remate:"El guiño no pasó desapercibido 😉" },
+      "Guiño detectado, coqueteo confirmado, vaso casi lleno 😉",
+      "Guiño guiño, perro: dos tercios del vaso por coquet@.",
+      "Uy, ¿ese guiño fue pa' mí o pa'l guaro? Dos tercios 😉",
+      "Sapoperro con ese guiño… casi lleno y a conquistar.",
+      "Qué vaina ese guiño tan sospechoso: dos tercios del vaso.",
+      "Guiño detectado: le cobro dos tercios y unas lukitas 😉",
+      "Con ese guiño se gana un guaro casi lleno y mi número." ],
+    remates:[ "El guiño no pasó desapercibido 😉", "Y ese guiño, sapoperro 😉", "Y el guiño suma, perro.", "Y ese guiño me debe unas lukitas 😉" ] },
 };
 const NEUTRAL = { nivel:0.33, frases:[
   "Cara de póker… nadie sabe qué piensas, un tercio por si acaso 😐",
   "Tan seriecit@… suelte ese culooooo",
-  "Mmmm un tercio del vaso y vemos qué pasa, empiece a soltar el culo" ] };
+  "Mmmm un tercio del vaso y vemos qué pasa, empiece a soltar el culo",
+  "Cara de lunes, perro: un tercio pa' arrancar.",
+  "Ni fu ni fa… un tercio de guaro pa' despertar esa cara.",
+  "Qué vaina tan seria, ¿cobra lukitas por sonreír? Un tercio.",
+  "Modo estatua activado: un tercio y a soltarse, sapoperro.",
+  "Cara de póker y cero pistas: un tercio por si acaso, perro 😐" ] };
 const COMBOS = [
-  { de:["abierta", "cejas"], nivel:1, frases:["Esa sorpresa se celebra con fondo blancoooo PERROS SARNOSOS 🤯"] },
-  { de:["sonrisa", "abierta"], nivel:0.9, frases:["Cuentese un chiste, que es lo que da tanta sonrisa?!! 😂"] },
-  { de:["beso", "guino"], nivel:0.8, frases:["Mmm beso y guiño ¿a quién estás conquistando? Casi lleno 😘"] },
-  { de:["sonrisa", "guino"], nivel:0.75, frases:["Peligros@ 😏"] },
-  { de:["triste", "cejas"], nivel:0.15, frases:["Triste?… un traguito y me cuentas qué pasó 🫂"] },
+  { de:["abierta","cejas"],   nivel:1,    frases:["Esa sorpresa se celebra con fondo blancoooo PERROS SARNOSOS 🤯", "¡Sorpresa con boca abierta! Catretripleshot, perro 🤯", "Qué vaina tan impactante: fondo blanco del susto 🤯"] },
+  { de:["sonrisa","abierta"], nivel:0.9,  frases:["Cuentese un chiste, que es lo que da tanta sonrisa?!! 😂", "Esa carcajada se paga con el vaso casi lleno 😂", "Se está riendo con todo, sapoperro: casi fondo blanco 😂"] },
+  { de:["beso","guino"],      nivel:0.8,  frases:["Mmm beso y guiño ¿a quién estás conquistando? Casi lleno 😘", "Beio beio con guiño incluido: casi lleno, conquistador@ 😘", "Beso y guiño al tiempo, perro: eso cuesta guaro 😘"] },
+  { de:["sonrisa","guino"],   nivel:0.75, frases:["Peligros@ 😏", "Sonrisita con guiño… tres cuartos y cuidado con usted 😏", "Esa combinación es ilegal, perro: tres cuartos del vaso 😏"] },
+  { de:["triste","cejas"],    nivel:0.15, frases:["Triste?… un traguito y me cuentas qué pasó 🫂", "Tusa con sorpresa: un traguito y me cuenta el chisme 🫂", "Qué vaina, triste y asustad@… un poquito no más 🫂"] },
 ];
-const SIN_CARA = { nivel:1, frase:"No vi ninguna cara… ¿te escondiste? Tome por LOCA 🙈" };
+const SIN_CARA = { nivel:1, frases:[
+  "No vi ninguna cara… ¿te escondiste? Tome por LOCA 🙈",
+  "¿Y la cara, perro? Se escondió: fondo blanco por fantasma 🙈",
+  "Cámara vacía = catretripleshot automático 🙈",
+  "Qué vaina, no lo encontré… castigo: vaso lleno 🙈" ] };
 
-const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+/* "CITAS CÉLEBRES": son inventadas (parodia, ninguno dijo esto) y siempre se agrega una */
+const CITAS = [
+  { a:"Albert Einstein", t:"Hay dos cosas infinitas: el universo y la fila del TransMilenio a las 6 de la tarde." },
+  { a:"Albert Einstein", t:"E = mc²: Empanada = más ají al cuadrado." },
+  { a:"Albert Einstein", t:"El tiempo es relativo: cinco minutos de perreo intenso duran un segundo; cinco minutos en TransMilenio, una eternidad." },
+  { a:"Albert Einstein", t:"Locura es pedir el mismo shotsito y esperar no terminar cantando despecho." },
+  { a:"Albert Einstein", t:"No sé cómo será la tercera guerra mundial, pero la cuarta será por la última empanada." },
+  { a:"Albert Einstein", t:"La imaginación es más importante que el conocimiento, y la lechona es más importante que ambas." },
+  { a:"Albert Einstein", t:"Tengo el pelo así de tanto bailar champeta en una chiva." },
+  { a:"Albert Einstein", t:"Dios no juega a los dados: juega tejo y con polita." },
+  { a:"Albert Einstein", t:"La gravedad explica todo, menos por qué me caí en pleno perreo intenso." },
+  { a:"Albert Einstein", t:"Un traguito de aguardiente acelera las partículas… y las caderas." },
+  { a:"Albert Einstein", t:"Saqué la lengua en esa foto porque el ají de la empanada estaba bravo." },
+  { a:"Albert Einstein", t:"Todo es relativo, menos el tamal del domingo: ese es absoluto." },
+  { a:"Cristóbal Colón", t:"Salí buscando las Indias y terminé en un paseo de olla con sancocho." },
+  { a:"Cristóbal Colón", t:"¡Tierra a la vista! …y una señora vendiendo empanadas en la playa." },
+  { a:"Cristóbal Colón", t:"Tres carabelas y ni una nevera de icopor con politas: el gran error de 1492." },
+  { a:"Cristóbal Colón", t:"Crucé el océano más rápido de lo que llega un TransMilenio al Portal Norte." },
+  { a:"Cristóbal Colón", t:"Si hubiera sabido que en América había tamal, me vengo antes." },
+  { a:"Cristóbal Colón", t:"Lo primero que descubrí en América fue el perreo intenso. Lo segundo, la tusa." },
+  { a:"Cristóbal Colón", t:"Mi tripulación quería oro; yo, un chorrito de aguardiente y un pandebono." },
+  { a:"Cristóbal Colón", t:"La Niña, la Pinta y la Santa María bailaban mejor que yo en la chiva." },
+  { a:"Cristóbal Colón", t:"Descubrí un continente entero, pero nunca descubrí cómo se pide la parada en el SITP." },
+  { a:"Cristóbal Colón", t:"Navegar es necesario; servir la copita antes de la novena, también." },
+  { a:"Cristóbal Colón", t:"Mis marineros se amotinaron porque se acabaron las empanadas a bordo." },
+  { a:"Cristóbal Colón", t:"Llegué a Cartagena y me cobraron precio de gringo." },
+  { a:"Steve Jobs", t:"Think different: échale ají a la empanada y no salsa rosada." },
+  { a:"Steve Jobs", t:"Y una cosa más… one more shotsito." },
+  { a:"Steve Jobs", t:"Stay hungry, stay con un tamal en la mano." },
+  { a:"Steve Jobs", t:"Diseñé el iPhone para que no se cayera haciendo perreo intenso. Fracasé." },
+  { a:"Steve Jobs", t:"La simplicidad es la máxima sofisticación: un tinto y una arepa." },
+  { a:"Steve Jobs", t:"Si hoy fuera el último día de tu vida, ¿te subirías a TransMilenio? Exacto: no." },
+  { a:"Steve Jobs", t:"El mejor producto que nunca inventé: la lechona a cuotas." },
+  { a:"Steve Jobs", t:"Usé cuello tortuga toda la vida porque viví un año en Bogotá." },
+  { a:"Steve Jobs", t:"Conecta los puntos: el traguito, la tusa y el mensaje de las 3 de la mañana." },
+  { a:"Steve Jobs", t:"Haz lo que amas: comer empanada a las 2 de la mañana." },
+  { a:"Steve Jobs", t:"Una pista, un DJ y perreo intenso: es un nuevo producto revolucionario." },
+  { a:"Steve Jobs", t:"Los locos que creen que pueden cambiar el mundo también creen que el metro de Bogotá llega este año." },
+  { a:"Elon Musk", t:"Vamos a llevar el guaro a Marte, y un tamal por si acaso." },
+  { a:"Elon Musk", t:"Mi cohete despega más rápido que un bus del SITP… bueno, cualquier cosa despega más rápido." },
+  { a:"Elon Musk", t:"Compré una red social por error; la empanada de las 3 de la mañana sí la compré a propósito." },
+  { a:"Elon Musk", t:"Mi robot ya aprendió perreo intenso; lo estamos reprogramando." },
+  { a:"Elon Musk", t:"Estoy construyendo un túnel debajo de TransMilenio y ya me están cobrando el pasaje." },
+  { a:"Elon Musk", t:"Mi carro tiene piloto automático justo para después del tercer traguito. Igual, no maneje." },
+  { a:"Elon Musk", t:"En Marte la gravedad es menor: perfecto para el perreo intenso." },
+  { a:"Elon Musk", t:"La próxima actualización del carro trae modo vallenato y pito de chiva." },
+  { a:"Elon Musk", t:"Le cambié el nombre a la rumba: ahora se llama X-tra polita." },
+  { a:"Elon Musk", t:"Mi plan para Colombia: internet satelital en las veredas y empanadas por dron." },
+  { a:"Elon Musk", t:"Bailé en una tarima una vez y la bolsa todavía no se recupera." },
+  { a:"Elon Musk", t:"Quiero morir en Marte, pero no antes de terminarme una bandeja paisa." },
+  { a:"Karol G", t:"Bichota no pide permiso, pide otra polita." },
+  { a:"Karol G", t:"Mañana será bonito… si hoy no te comes ese tercer tamal." },
+  { a:"Karol G", t:"Perreo intenso hasta que se caiga la teja." },
+  { a:"Karol G", t:"De Medellín pa'l mundo, pero primero una arepa con quesito." },
+  { a:"Karol G", t:"Provenza queda lejos, pero la empanada de la esquina queda aquí." },
+  { a:"Karol G", t:"Cabello azul, copita llena y corazón sin tusa." },
+  { a:"Karol G", t:"Si no te mueves, no te enteras; si no comes, no aguantas." },
+  { a:"Karol G", t:"En la pista no hay tusas, solo pasos y sudor." },
+  { a:"Karol G", t:"Me monté a TransMilenio una vez y salí haciendo perreo… pero por los empujones." },
+  { a:"Karol G", t:"Mi cadera sabe más de reguetón que cualquier profesor de química." },
+  { a:"Karol G", t:"Un shotsito pa' la tusa y una lechona pa' la autoestima." },
+  { a:"Karol G", t:"Bichota también hace fila por la natilla en diciembre." },
+  { a:"Manuel Elkin Patarroyo", t:"Inventé una vacuna contra la malaria; contra el guayabo de diciembre sigo intentando." },
+  { a:"Manuel Elkin Patarroyo", t:"Analicé una empanada al microscopio: 30% papa, 70% amor." },
+  { a:"Manuel Elkin Patarroyo", t:"La dosis hace el veneno, y el ají hace la empanada." },
+  { a:"Manuel Elkin Patarroyo", t:"Un buen perreo intenso es la mejor vacuna contra el aburrimiento." },
+  { a:"Manuel Elkin Patarroyo", t:"Ningún mosquito resiste un chorrito de aguardiente. Yo tampoco." },
+  { a:"Manuel Elkin Patarroyo", t:"Estudié TransMilenio en hora pico: es el laboratorio de contagio más grande del mundo." },
+  { a:"Manuel Elkin Patarroyo", t:"Bailar sube las defensas, lo dice la ciencia (la mía)." },
+  { a:"Manuel Elkin Patarroyo", t:"Mi próximo experimento: cuántos tamales aguanta un científico en diciembre." },
+  { a:"Manuel Elkin Patarroyo", t:"Descubrí que los mosquitos también bailan cumbia; por eso pican en el Carnaval." },
+  { a:"Manuel Elkin Patarroyo", t:"En el laboratorio medimos todo en mililitros, menos la polita." },
+  { a:"Manuel Elkin Patarroyo", t:"El caldo de costilla cura más que cualquier antibiótico. No lo publiquen." },
+  { a:"Manuel Elkin Patarroyo", t:"Las vacunas van en el brazo; los traguitos, en el alma." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Y sin embargo, se mueve… TransMilenio, a veces." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"La Tierra gira alrededor del Sol, y la polita alrededor de la mesa." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Con mi telescopio vi la Luna… y a mi ex con otro en la Feria de las Flores." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Todo cae a la misma velocidad: el tamal de diciembre y la dieta de enero." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Medí la caída de los cuerpos: el mío cayó en pleno perreo intenso." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Y sin embargo… baila." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Me juzgaron por decir la verdad: que la arepa sin queso no es arepa." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"El péndulo me enseñó a mover la cadera." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Las lunas de Júpiter giran como yo después del quinto shotsito." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"La pista de baile es el centro del universo; la cocina, donde están las empanadas, el segundo." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Observé los astros toda la noche; mejor me hubiera ido de rumba." },
+  { a:"Galileo Galilei (o era Gali Galiano)", t:"Me quitaron el telescopio y ahora miro el chisme del vecino." },
+  { a:"Los Enanitos Verdes", t:"Somos pequeños, pero la empanada la pedimos grande." },
+  { a:"Los Enanitos Verdes", t:"Si te vas a lamentar, que sea en la fila de TransMilenio y con un tinto." },
+  { a:"Los Enanitos Verdes", t:"Desde Mendoza con amor y con un tamal envuelto en hoja." },
+  { a:"Los Enanitos Verdes", t:"Verdes de envidia por tu shotsito." },
+  { a:"Los Enanitos Verdes", t:"Un enanito haciendo perreo intenso ocupa poco espacio: aprovéchalo." },
+  { a:"Los Enanitos Verdes", t:"Si suena nuestra canción, sales a bailar aunque sea con la escoba." },
+  { a:"Los Enanitos Verdes", t:"Saltar con la guitarra cuenta como cardio; la empanada de después lo cancela." },
+  { a:"Los Enanitos Verdes", t:"Con un chorrito de aguardiente, todo el bus canta nuestras canciones." },
+  { a:"Los Enanitos Verdes", t:"Somos verdes porque nos comimos la ensalada de la bandeja paisa. Los únicos." },
+  { a:"Los Enanitos Verdes", t:"Los enanitos también saltamos en el pogo y en la chiva." },
+  { a:"Los Enanitos Verdes", t:"La tusa es una cárcel; la polita, la fuga." },
+  { a:"Los Enanitos Verdes", t:"Tocamos en Bogotá y nos tocó volver en TransMilenio con los instrumentos." },
+  { a:"Jorge Villamizar", t:"Mi primer millón lo gasté en empanadas, y no me arrepiento." },
+  { a:"Jorge Villamizar", t:"Caraluna, ¿por qué tienes cara de guayabo?" },
+  { a:"Jorge Villamizar", t:"Caraluna, sácame a bailar, que yo no sé." },
+  { a:"Jorge Villamizar", t:"Mientras la Luna tenga cara, la rumba tiene polita." },
+  { a:"Jorge Villamizar", t:"Desde Miami, extrañando el tamal de la abuela." },
+  { a:"Jorge Villamizar", t:"Compongo mejor después de una copita y antes de la segunda." },
+  { a:"Jorge Villamizar", t:"Un pasito pa' la izquierda, un pasito pa' Barranquilla." },
+  { a:"Jorge Villamizar", t:"Con Bacilos aprendí que el shotsito se comparte con todo el bus." },
+  { a:"Jorge Villamizar", t:"Le escribí una canción a la Luna y la Luna me respondió con perreo intenso." },
+  { a:"Jorge Villamizar", t:"Mi primer millón de pasos lo di en la fila de TransMilenio." },
+  { a:"Jorge Villamizar", t:"Bailar en Miami es fácil: el calor hace la mitad y la lechona la otra." },
+  { a:"Jorge Villamizar", t:"Caraluna, esta empanada va por ti." },
+  { a:"El Chapulín Colorado", t:"¡No contaban con mi astucia! Traje empanadas para todos." },
+  { a:"El Chapulín Colorado", t:"¡Síganme los buenos… a la fila de la lechona!" },
+  { a:"El Chapulín Colorado", t:"¡Oh! ¿Y ahora quién podrá servirme un traguito?" },
+  { a:"El Chapulín Colorado", t:"Que no panda el cúnico: todavía queda tamal en la olla." },
+  { a:"El Chapulín Colorado", t:"Lo sospeché desde un principio: alguien se comió mi empanada." },
+  { a:"El Chapulín Colorado", t:"Todos mis movimientos están fríamente calculados, menos el perreo intenso." },
+  { a:"El Chapulín Colorado", t:"Mis antenitas de vinil detectan reguetón a tres cuadras." },
+  { a:"El Chapulín Colorado", t:"Me tomé una pastilla de chiquitolina para caber en TransMilenio en hora pico." },
+  { a:"El Chapulín Colorado", t:"Mi chipote chillón también sirve para destapar la polita." },
+  { a:"El Chapulín Colorado", t:"Se aprovechan de mi nobleza: siempre me sirven el shotsito más chiquito." },
+  { a:"El Chapulín Colorado", t:"Fríamente calculado: un paso adelante y dos de salsa caleña." },
+  { a:"El Chapulín Colorado", t:"¡Silencio! Que estoy escuchando el chisme de la novena." },
+];
+
+// "Bolsa" sin repetición: recorre cada lista en orden aleatorio y no repite
+// ninguna frase hasta haberlas usado todas (ni la misma dos veces seguidas).
+const bolsas = new Map();
+function azar(lista) {
+  let b = bolsas.get(lista);
+  if (!b || !b.length) {
+    b = lista.slice();
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    if (b.length > 1 && b[0] === lista._ultima) b.push(b.shift());
+    bolsas.set(lista, b);
+  }
+  return (lista._ultima = b.shift());
+}
+
+// pone punto final si la frase termina en letra o número (para que no se peguen las oraciones)
+const cerrar = t => /[\p{L}\p{N}]$/u.test(t.trim()) ? t.trim() + '.' : t.trim();
 
 function evaluar(m) {   // m = { sonrisa:0..1, triste:..., ... }
   const activas = Object.keys(REGLAS).filter(k => m[k] >= UMBRAL).sort((a, b) => m[b] - m[a]);
-  if (!activas.length) return { nivel: NEUTRAL.nivel, frase: azar(NEUTRAL.frases) };
+  if (!activas.length) return { nivel: NEUTRAL.nivel, frase: cerrar(azar(NEUTRAL.frases)) };
 
   // ¿hay combo? gana el que tenga su expresión más débil más fuerte
   const combo = COMBOS.filter(c => c.de.every(k => activas.includes(k)))
                       .sort((a, b) => Math.min(...b.de.map(k => m[k])) - Math.min(...a.de.map(k => m[k])))[0];
   if (combo) {
     const sobra = activas.find(k => !combo.de.includes(k));
-    return { nivel: combo.nivel, frase: azar(combo.frases) + (sobra ? ' ' + REGLAS[sobra].remate : '') };
+    return { nivel: combo.nivel, frase: cerrar(azar(combo.frases)) + (sobra ? ' ' + cerrar(azar(REGLAS[sobra].remates)) : '') };
   }
   const peso = activas.reduce((s, k) => s + m[k], 0);
   const nivel = activas.reduce((s, k) => s + REGLAS[k].nivel * m[k], 0) / peso;
-  let frase = azar(REGLAS[activas[0]].frases);
-  if (activas[1]) frase += ' ' + REGLAS[activas[1]].remate;
+  let frase = cerrar(azar(REGLAS[activas[0]].frases));
+  if (activas[1]) frase += ' ' + cerrar(azar(REGLAS[activas[1]].remates));
   return { nivel, frase };
 }
 
@@ -365,12 +557,13 @@ function tomarFoto() {
   const f = document.getElementById('flash');
   f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
 
-  const r = ultimas ? evaluar(ultimas) : { nivel: SIN_CARA.nivel, frase: SIN_CARA.frase };
+  const r = ultimas ? evaluar(ultimas) : { nivel: SIN_CARA.nivel, frase: azar(SIN_CARA.frases) };
   if (ultimas) pintarBarras(ultimas, false);           // barras exactas de la foto
   estado.textContent = 'Foto tomada 📸';
   nivelObjetivo = clamp01(r.nivel);
   txtPct.textContent = Math.round(nivelObjetivo * 100) + '%';
-  txtFrase.textContent = r.frase;
+  const c = azar(CITAS);
+  txtFrase.textContent = cerrar(r.frase) + ' Aquí va una frase famosa que seguro no conocías: «' + c.t + '» — ' + c.a + '.';
   resultado.classList.add('visible');
   btnFoto.classList.add('arriba');
   btnFoto.textContent = 'Calcular otra cara 🔄';
